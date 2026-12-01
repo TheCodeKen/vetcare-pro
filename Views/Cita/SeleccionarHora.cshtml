@@ -1,0 +1,143 @@
+﻿@using VetCarePro.ViewsModel
+@model SeleccionarHoraViewModel
+
+@{
+    ViewData["Title"] = "Reservar Cita - Hora";
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    /* El mismo ancho que usamos para elegir la fecha (Paso 1) */
+    .form-wrapper {
+        max-width: 550px;
+        margin: 50px auto;
+    }
+
+    /* Etiqueta de paso (Step indicator) */
+    .step-indicator {
+        font-size: 12px;
+        font-weight: 700;
+        color: #0284c7;
+        background: #f0f9ff;
+        padding: 6px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid #bae6fd;
+    }
+
+    /* Tarjeta de información del horario (Estilo Ticket) */
+    .schedule-info-card {
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        color: #334155;
+    }
+
+        .schedule-info-card i {
+            font-size: 24px;
+            color: #0284c7;
+        }
+
+    /* Selector de hora grande y moderno */
+    .time-input-custom {
+        padding: 15px 20px;
+        border-radius: 12px;
+        border: 2px solid #e2e8f0;
+        font-size: 22px; /* Más grande para que sea súper claro */
+        color: #0f172a;
+        font-weight: 700;
+        text-align: center;
+        transition: all 0.3s ease;
+        letter-spacing: 2px;
+    }
+
+        .time-input-custom:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+            background-color: #ffffff !important;
+            outline: none;
+        }
+
+        /* Icono del reloj en el input */
+        .time-input-custom::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+            font-size: 20px;
+        }
+
+        .time-input-custom:hover::-webkit-calendar-picker-indicator {
+            opacity: 1;
+            color: #0284c7;
+        }
+</style>
+
+<div class="dashboard-wrapper form-wrapper">
+    <div class="dashboard-card">
+
+        <div class="text-center mb-4 pb-3 border-bottom">
+            <span class="step-indicator">Paso 3</span>
+
+            <div class="d-flex align-items-center justify-content-center bg-info bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; font-size: 30px;">
+                <i class="bi bi-clock-history" style="color: #0284c7;"></i>
+            </div>
+
+            <h2 style="color: #0f172a; font-weight: 800; font-size: 28px; letter-spacing: -0.5px;">Seleccionar <span>Hora</span></h2>
+            <p class="text-muted mt-2 px-3">
+                Elige el horario de atención para el <strong class="text-dark">@Model.FechaCita.ToString("dd/MM/yyyy")</strong>.
+            </p>
+        </div>
+
+        <div class="schedule-info-card">
+            <i class="bi bi-info-circle"></i>
+            <div>
+                <span class="d-block" style="font-size: 13px; font-weight: 600; color: #64748b; text-transform: uppercase;">Horario de atención del doctor</span>
+                <span style="font-size: 18px; font-weight: 700;">@Model.HoraInicio.ToString(@"hh\:mm") <span class="text-muted fw-normal mx-1">a</span> @Model.HoraFin.ToString(@"hh\:mm")</span>
+            </div>
+        </div>
+
+        <form method="post" asp-action="SeleccionarHora">
+            <input type="hidden" name="IdAgenda" value="@Model.IdAgenda" />
+            <input type="hidden" name="FechaCita" value="@Model.FechaCita.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="DuracionCitaMin" value="@Model.DuracionCitaMin" />
+
+            <div class="mb-4 text-center px-md-4">
+                <label class="form-label text-muted fw-bold text-uppercase mb-3" style="letter-spacing: 0.8px; font-size: 13px;">
+                    ¿A qué hora nos visitas? <span class="text-danger">*</span>
+                </label>
+
+                <input type="time"
+                       name="HoraDeseada"
+                       class="form-control time-input-custom bg-light w-100 mx-auto"
+                       style="max-width: 250px;"
+                       min="@Model.HoraInicio.ToString(@"hh\:mm")"
+                       max="@Model.HoraFin.ToString(@"hh\:mm")"
+                       step="60"
+                       required />
+
+                <small class="d-block text-muted mt-2">La duración de la cita es de @Model.DuracionCitaMin minutos.</small>
+            </div>
+
+            <div class="d-flex gap-3 mt-4 pt-2 border-top">
+                <a asp-action="BuscarDisponibilidad" asp-route-fecha="@Model.FechaCita.ToString("yyyy-MM-dd")" class="btn btn-outline-secondary fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-arrow-left me-2"></i> Atrás
+                </a>
+
+                <button type="submit" class="btn btn-primary-custom fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center">
+                    Continuar <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

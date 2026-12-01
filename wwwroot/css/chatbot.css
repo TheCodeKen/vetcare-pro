@@ -1,0 +1,109 @@
+﻿/* =======================================
+   ESTILOS DEL CHATBOT VETERINARIO
+   ======================================= */
+
+/* Indicador de "Pensando..." */
+.typing-indicator span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #555;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+    .typing-indicator span:nth-child(1) {
+        animation-delay: -0.32s;
+    }
+
+    .typing-indicator span:nth-child(2) {
+        animation-delay: -0.16s;
+    }
+
+/* AQUÍ SOLO LLEVA UNA ARROBA */
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Estilos para los botones de sugerencia */
+.btn-sugerencia {
+    background-color: #38bdf8; /* Celestito vibrante */
+    color: #ffffff; /* Letras blancas */
+    border: none; /* Quitamos el borde para un look más limpio */
+    border-radius: 20px; /* Bordes bien redondeados tipo píldora */
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(56, 189, 248, 0.4); /* Sombreado sutil celestito */
+}
+
+    /* Efecto al pasar el mouse por encima */
+    .btn-sugerencia:hover {
+        background-color: #0284c7; /* Azul más fuerte al hacer hover */
+        color: #ffffff;
+        transform: translateY(-2px); /* Pequeño saltito hacia arriba */
+        box-shadow: 0 4px 8px rgba(2, 132, 199, 0.4); /* La sombra crece */
+    }
+/* Oculta la barra de scroll inferior para que se vea limpio */
+#cajaSugerencias::-webkit-scrollbar {
+    display: none;
+}
+
+.typing-indicator span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #555;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+    .typing-indicator span:nth-child(1) {
+        animation-delay: -0.32s;
+    }
+
+    .typing-indicator span:nth-child(2) {
+        animation-delay: -0.16s;
+    }
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+.btn-sugerencia {
+    background-color: white;
+    border: 1px solid #007bff;
+    color: #007bff;
+    border-radius: 15px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+    .btn-sugerencia:hover {
+        background-color: #007bff;
+        color: white;
+    }
+
+#cajaSugerencias::-webkit-scrollbar {
+    display: none;
+}

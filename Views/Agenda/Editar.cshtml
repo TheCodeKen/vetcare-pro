@@ -1,0 +1,106 @@
+﻿@model VetCarePro.Models.AgendaVeterinario
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Editar Horario";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/veterinario.css" asp-append-version="true" />
+}
+
+<div class="vet-panel container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card form-card">
+
+                <div class="card-header bg-white border-bottom-0 pt-5 pb-0 text-center">
+                    <div class="header-icon-glow">
+                        <i class="bi bi-pencil-square" style="font-size: 2.2rem;"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-2" style="letter-spacing: -0.5px;">Editar Horario</h3>
+                    <p class="text-muted small px-4" style="line-height: 1.6;">
+                        Modifique las horas de atención o ajuste la capacidad máxima de pacientes para este bloque.
+                    </p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 pt-4">
+                    <form asp-action="Editar" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small"></div>
+
+                        <input type="hidden" asp-for="IdAgenda" />
+                        <input type="hidden" asp-for="IdVeterinario" />
+                        <input type="hidden" asp-for="DiaSemana" />
+
+                        <div class="mb-4">
+                            <label class="form-label form-label-custom">Día de la Semana</label>
+                            <div class="input-group premium-input-group" style="background-color: #e2e8f0; opacity: 0.8;">
+                                <span class="input-group-text border-0"><i class="bi bi-calendar-event text-secondary"></i></span>
+                                <select asp-for="DiaSemana" class="form-select border-0 shadow-none text-secondary fw-bold"
+                                        asp-items="@(new SelectList(ViewBag.DiasSemana, "Value", "Text"))" disabled>
+                                </select>
+                            </div>
+                            <div class="d-flex align-items-center mt-2 text-muted" style="font-size: 0.8rem;">
+                                <i class="bi bi-shield-lock-fill text-warning me-2"></i>
+                                <span>Por seguridad de las citas programadas, el día no puede modificarse.</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="HoraInicio" class="form-label form-label-custom">Hora de Inicio</label>
+                                <div class="input-group premium-input-group">
+                                    <span class="input-group-text"><i class="bi bi-clock text-info"></i></span>
+                                    <input asp-for="HoraInicio" type="time" class="form-control" />
+                                </div>
+                                <span asp-validation-for="HoraInicio" class="text-danger small mt-1 d-block fw-semibold"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="HoraFin" class="form-label form-label-custom">Hora de Fin</label>
+                                <div class="input-group premium-input-group">
+                                    <span class="input-group-text"><i class="bi bi-clock-fill text-info"></i></span>
+                                    <input asp-for="HoraFin" type="time" class="form-control" />
+                                </div>
+                                <span asp-validation-for="HoraFin" class="text-danger small mt-1 d-block fw-semibold"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label asp-for="CupoMaximo" class="form-label form-label-custom">Cupos por Bloque</label>
+                            <div class="input-group premium-input-group">
+                                <span class="input-group-text"><i class="bi bi-people-fill text-success"></i></span>
+                                <input asp-for="CupoMaximo" type="number" min="1" class="form-control" placeholder="Ej. 5" />
+                            </div>
+                            <span asp-validation-for="CupoMaximo" class="text-danger small mt-1 d-block fw-semibold"></span>
+                            <div class="d-flex align-items-center mt-2" style="font-size: 0.8rem; color: var(--celeste-oscuro);">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                <span>Ponga <strong>"0"</strong> si desea cerrar temporalmente las reservas para este día.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="d-grid gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm py-3" style="font-size: 1rem; letter-spacing: 0.5px;">
+                                <i class="bi bi-save2-fill me-2 fs-5" style="vertical-align: middle;"></i> Guardar Cambios
+                            </button>
+                            <a asp-action="ListarAgendas" class="btn btn-light btn-lg rounded-pill fw-bold text-secondary border shadow-sm py-3" style="font-size: 1rem;">
+                                Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

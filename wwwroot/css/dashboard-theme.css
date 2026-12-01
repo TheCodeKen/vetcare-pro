@@ -1,0 +1,242 @@
+﻿/*   TEMA PROFESIONAL - CLÍNICA SAN VALENTÍN 
+
+
+/* Contenedor Principal (Para centrar cualquier vista) */
+.dashboard-wrapper {
+    max-width: 1100px;
+    margin: 40px auto;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Tarjeta Blanca Principal con sombra profunda */
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    padding: 35px;
+}
+
+/* Encabezado superior (Título a la izq, Botones a la der) */
+.dashboard-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+    .dashboard-header-flex h2 {
+        color: #0f172a;
+        font-weight: 800;
+        font-size: 28px;
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+        .dashboard-header-flex h2 span {
+            color: #0284c7; /* Azul profundo de acento */
+        }
+
+/* Botón Primario Moderno */
+.btn-primary-custom {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.3);
+    transition: all 0.3s ease;
+}
+
+    .btn-primary-custom:hover {
+        background-color: #0369a1;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px -2px rgba(2, 132, 199, 0.4);
+        color: white;
+    }
+
+/* =========================================================
+   ESTILOS DE TABLA TIPO "BLINDADO" (Cápsula Degradada)
+   ========================================================= */
+/* =========================================================
+   ESTILOS DE TABLA TIPO "BLINDADO" (Azul-Celeste-Azul)
+   ========================================================= */
+.table-custom {
+    margin-bottom: 0;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    /* Eliminamos table-layout: fixed; para que las columnas respiren */
+}
+
+    .table-custom thead th {
+        background: linear-gradient(90deg, #0284c7 0%, #5bc0de 50%, #0284c7 100%);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        border: none;
+        padding: 16px 15px;
+        box-shadow: inset -2px 0 0 rgba(255, 255, 255, 0.4);
+        border-bottom: 3px solid #ffffff;
+        /* Agrega estas dos líneas: */
+        white-space: nowrap; /* Evita que el texto se parta en dos líneas */
+        text-align: center; /* Centra los títulos del blindado */
+    }
+
+        /* Redondeamos los bordes del primer elemento */
+        .table-custom thead th:first-child {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+        }
+
+        /* Redondeamos el último elemento y le quitamos la línea separadora derecha */
+        .table-custom thead th:last-child {
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: none; /* Quitamos el divisor aquí para que el borde quede limpio */
+        }
+
+    /* Celdas de datos */
+    .table-custom tbody td {
+        padding: 18px 15px;
+        color: #334155;
+        font-weight: 500;
+        background-color: #ffffff;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+        /* Agregamos una transición para que el cambio de color sea suave */
+        transition: background-color 0.2s ease;
+    }
+
+    /* Efecto Hover para las filas (Resalte moderno) */
+    .table-custom tbody tr:hover td {
+        /* Un gris-azulado (Slate 100) muy suave, elegante y que no cansa la vista */
+        background-color: #f1f5f9;
+    }
+
+/* Resaltados de texto en tablas */
+.text-id {
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.text-name {
+    color: #0284c7;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+
+.scroll-motivo {
+    max-width: 80px; 
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-align: left;
+    font-size: 13px;
+    padding-bottom: 6px;
+}
+
+    .scroll-motivo::-webkit-scrollbar {
+        height: 6px; 
+    }
+
+    .scroll-motivo::-webkit-scrollbar-track {
+        background: #f8fafc;
+        border-radius: 10px;
+    }
+
+    .scroll-motivo::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+
+        .scroll-motivo::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+/* =========================================================
+   BOTONES DE ACCIÓN (Editar / Eliminar)
+   ========================================================= */
+.btn-action {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    margin: 0 4px;
+    font-size: 16px;
+}
+
+.btn-edit {
+    background-color: #f0f9ff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+}
+
+    .btn-edit:hover {
+        background-color: #0284c7;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.btn-delete {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+    .btn-delete:hover {
+        background-color: #dc2626;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+/* =========================================================
+   ESTADOS Y ALERTAS
+   ========================================================= */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+    /* Solo el ícono principal será gigante */
+    .empty-state > i:first-child {
+        font-size: 65px;
+        color: #cbd5e1;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    /* Restaurar a la normalidad los íconos que están dentro de los botones */
+    .empty-state .btn i {
+        font-size: inherit;
+        display: inline-block;
+        margin-bottom: 0;
+        color: inherit;
+    }
+
+    .empty-state h4 {
+        color: #0f172a;
+        font-weight: 800;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        margin-bottom: 25px;
+        font-size: 15px;
+    }
+
+.alert-custom {
+    border-radius: 12px;
+    font-weight: 600;
+    background-color: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.1);
+}

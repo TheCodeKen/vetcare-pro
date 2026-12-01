@@ -1,0 +1,138 @@
+﻿@model IEnumerable<VetCarePro.ViewsModel.CitaListadoViewModel>
+
+@{
+    ViewData["Title"] = "Mis Citas";
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    .btn-history {
+        background-color: #f3e8ff;
+        color: #9333ea;
+        border: 1px solid #d8b4fe;
+    }
+
+        .btn-history:hover {
+            background-color: #9333ea;
+            color: white;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="dashboard-wrapper">
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div id="mensajeTemp" class="alert alert-custom text-center mb-4 py-3">
+            <i class="bi bi-info-circle-fill me-2"></i> @TempData["Mensaje"]
+        </div>
+    }
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-header-flex">
+            <h2>Mis <span>Citas 📅</span></h2>
+
+            <div class="d-flex gap-3">
+                <a asp-controller="Dueno" asp-action="Index" class="btn btn-outline-secondary fw-bold rounded-3 px-4">
+                    <i class="bi bi-arrow-left me-2"></i> Volver
+                </a>
+                <a asp-controller="Dueno" asp-action="ReservarCita" class="btn btn-primary-custom fw-bold rounded-3 px-4">
+                    <i class="bi bi-calendar-plus me-2"></i> Nueva Cita
+                </a>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-calendar-x"></i>
+                <h4>No tienes citas programadas</h4>
+                <p>Reserva una nueva cita para que nuestros especialistas atiendan a tu engreído.</p>
+                <a asp-controller="Dueno" asp-action="ReservarCita" class="btn btn-primary-custom fw-bold px-5 py-3 rounded-pill">
+                    Reservar mi primera cita
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 80px;">N° Cita</th>
+                            <th class="text-center" style="width: 90px;">Reserva</th>
+                            <th class="text-center">Fecha</th>
+                            <th class="text-center">Hora</th>
+                            <th class="text-center">Mascota</th>
+                            <th class="text-center" style="width: 95px;">Motivo</th>
+                            <th class="text-center">Registrada el</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center"><span class="text-id">#@item.IdCita</span></td>
+                                <td class="text-center"><span class="text-muted">#@item.IdAgenda</span></td>
+                                <td class="text-center fw-bold">@Html.DisplayFor(modelItem => item.FechaCita)</td>
+
+                                <td class="text-center text-nowrap">
+                                    <i class="bi bi-clock me-1 text-muted"></i>@Html.DisplayFor(modelItem => item.HoraCita)
+                                </td>
+
+                                <td class="text-center"><span class="text-name">@item.NombreMascota</span></td>
+
+                                <td class="text-start">
+                                    <div class="scroll-motivo">
+                                        @item.Motivo
+                                    </div>
+                                </td>
+
+                                <td class="text-center small text-muted text-nowrap">@Html.DisplayFor(modelItem => item.FechaCreacion)</td>
+
+                                <td class="text-center">
+                                    @{
+                                        var badgeColor = item.EstadoCita == "Por Atender" ? "bg-info text-dark border-info" : "bg-success text-white border-success";
+                                    }
+                                    <span class="badge @badgeColor bg-opacity-25 border rounded-pill px-3 py-2" style="font-size: 11px;">
+                                        @item.EstadoCita
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <a href="@Url.Action("BuscarCita", new { id = item.IdCita })" class="btn-action btn-edit" title="Ver Detalles">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+
+                                        <a href="@Url.Action("VerMiHistorial", "Historial", new { idCita = item.IdCita })" class="btn-action btn-history" title="Ver Historial Médico">
+                                            <i class="bi bi-journal-medical"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    setTimeout(() => {
+        const msg = document.getElementById('mensajeTemp');
+        if (msg) {
+            msg.style.transition = 'opacity 0.5s ease';
+            msg.style.opacity = '0';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 500);
+        }
+    }, 3000);
+</script>

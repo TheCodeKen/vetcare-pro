@@ -1,0 +1,135 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using System.Linq
+@model IEnumerable<VetCarePro.ViewsModel.DetalleCitaViewModel>
+
+@{
+    ViewData["Title"] = "Agenda de Citas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/veterinario.css" asp-append-version="true" />
+}
+
+<div class="vet-panel container mt-4 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary mb-0">
+            <i class="bi bi-calendar-check-fill me-2"></i>Agenda de Citas
+        </h2>
+        <a asp-controller="Veterinario" asp-action="Index" class="btn btn-light border shadow-sm rounded-pill px-4 fw-bold text-secondary">
+            <i class="bi bi-arrow-left me-2"></i> Volver al Panel
+        </a>
+    </div>
+
+    @if (TempData["MensajeExito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> <strong>¡Éxito!</strong> @TempData["MensajeExito"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="filter-card shadow-sm p-4 mb-4">
+        <form asp-action="MisCitas" asp-controller="Cita" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label-custom"><i class="bi bi-person-fill me-1"></i> Buscar por Dueño:</label>
+                    <input type="text" name="nombreDueno" class="form-control" placeholder="Ej. Juan Pérez..." value="@ViewBag.BusquedaNombre" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label-custom"><i class="bi bi-funnel-fill me-1"></i> Estado de Cita:</label>
+                    @Html.DropDownList("IdEstadoFiltro", ViewBag.ListaEstados as List<SelectListItem>, new { @class = "form-select" })
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100 rounded-3 fw-bold shadow-sm">
+                        <i class="bi bi-search me-1"></i> Buscar
+                    </button>
+                    <a asp-action="MisCitas" class="btn btn-outline-secondary w-100 rounded-3 fw-bold">Limpiar</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-wrapper shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr class="text-secondary">
+                        <th class="ps-4">ID</th>
+                        <th>Fecha y Hora</th>
+                        <th>Paciente / Dueño</th>
+                        <th>Estado</th>
+                        <th class="text-center pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <i class="bi bi-inbox-fill"></i>
+                                    <h5 class="fw-bold mt-3">Sin citas encontradas</h5>
+                                    <p>No hay registros que coincidan con tus filtros.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-primary ps-4">#@item.idcita</td>
+                                <td>
+                                    <div class="fw-bold text-dark">@item.fechacita.ToString("dd/MM/yyyy")</div>
+                                    <div class="text-muted small"><i class="bi bi-clock me-1 text-info"></i>@item.horacita.ToString(@"hh\:mm")</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-light rounded-circle p-2 me-3 d-flex align-items-center justify-content-center border" style="width: 40px; height: 40px;">
+                                            <i class="bi bi-heart-pulse-fill text-danger"></i>
+                                        </div>
+                                        <div>
+                                            <strong class="text-dark d-block">@item.nombremascota</strong>
+                                            <span class="text-muted small">@item.especie • <span class="fw-semibold">@item.nombredueno</span></span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2
+                                                @(item.estado == "Atendida" ? "bg-success bg-opacity-10 text-success border border-success" :
+                                                                                    item.estado == "Cancelada" ? "bg-secondary bg-opacity-10 text-secondary border border-secondary" :
+                                                                                    "bg-warning bg-opacity-10 text-warning border border-warning")">
+                                <i class="bi @(item.estado == "Atendida" ? "bi-check-circle-fill" : item.estado == "Cancelada" ? "bi-x-circle-fill" : "bi-hourglass-split") me-1"></i>
+                                @item.estado
+                            </span>
+                        </td>
+                        <td class="text-center pe-4">
+                            <div class="action-buttons-container">
+                                @if (item.estado == "Por Atender")
+                                        {
+                                            <a asp-action="EstadoCita" asp-route-id="@item.idcita" class="btn-action edit" title="Cambiar Estado">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </a>
+                                        }
+                                        <a asp-action="VerDetalle" asp-route-idCita="@item.idcita" class="btn-action view" title="Ver Detalles">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="bg-light p-3 border-top text-end text-muted small pe-4">
+                Mostrando un total de <strong class="text-dark">@Model.Count()</strong> registros encontrados.
+            </div>
+        }
+    </div>
+</div>

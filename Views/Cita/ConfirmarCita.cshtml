@@ -1,0 +1,166 @@
+﻿@{
+    ViewData["Title"] = "Reservar Cita - Confirmación";
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    .form-wrapper {
+        max-width: 600px;
+        margin: 50px auto;
+    }
+
+    /* Etiqueta de paso (Step indicator) */
+    .step-indicator {
+        font-size: 12px;
+        font-weight: 700;
+        color: #0284c7;
+        background: #f0f9ff;
+        padding: 6px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid #bae6fd;
+    }
+
+    /* Tarjeta de Resumen (Estilo Recibo/Ticket) */
+    .summary-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        text-align: center;
+    }
+
+    .summary-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .summary-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 5px;
+    }
+
+    .summary-value {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    /* Separador vertical para el resumen */
+    .summary-divider {
+        width: 2px;
+        height: 40px;
+        background-color: #cbd5e1;
+    }
+
+    /* Estilos de inputs (Formulario moderno) */
+    .form-control-custom {
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        font-size: 15px;
+        color: #334155;
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+        .form-control-custom:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+            outline: none;
+        }
+
+    .form-label-custom {
+        font-size: 14px;
+        font-weight: 700;
+        color: #475569;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    /* Select con flecha personalizada */
+    select.form-control-custom {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 16px;
+        padding-right: 40px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="dashboard-wrapper form-wrapper">
+    <div class="dashboard-card">
+
+        <div class="text-center mb-4 pb-3 border-bottom">
+            <span class="step-indicator">Paso 4 (Final)</span>
+
+            <div class="d-flex align-items-center justify-content-center bg-info bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; font-size: 30px;">
+                <i class="bi bi-check-circle-fill" style="color: #0284c7;"></i>
+            </div>
+
+            <h2 style="color: #0f172a; font-weight: 800; font-size: 28px; letter-spacing: -0.5px;">Confirmar <span>Cita</span></h2>
+            <p class="text-muted mt-2 px-3">Revisa los detalles de tu turno y completa la información de tu mascota para finalizar la reserva.</p>
+        </div>
+
+        <div class="summary-card shadow-sm">
+            <div class="summary-item">
+                <span class="summary-label"><i class="bi bi-calendar-event me-1"></i> Fecha</span>
+                <span class="summary-value">@ViewBag.FechaCita</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-item">
+                <span class="summary-label"><i class="bi bi-clock me-1"></i> Hora Sugerida</span>
+                <span class="summary-value" style="color: #0284c7;">@ViewBag.HoraSugerida</span>
+            </div>
+        </div>
+
+        <form asp-action="ConfirmarCita" method="post">
+            <input type="hidden" name="IdAgenda" value="@ViewBag.IdAgenda" />
+            <input type="hidden" name="FechaCita" value="@ViewBag.FechaCita" />
+            <input type="hidden" name="HoraCita" value="@ViewBag.HoraSugerida" />
+
+            <div class="mb-4">
+                <label class="form-label-custom">¿A qué mascota traerás? <span class="text-danger">*</span></label>
+                <select name="IdMascota" class="form-control-custom w-100 shadow-sm" required>
+                    <option value="" disabled selected>-- Selecciona a tu engreído --</option>
+                    @foreach (var m in ViewBag.Mascotas)
+                    {
+                        <option value="@m.idmascota">🐾 @m.nombre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label-custom">Motivo de la consulta <span class="text-danger">*</span></label>
+                <textarea name="Motivo" class="form-control-custom w-100 shadow-sm" rows="3" placeholder="Ej: Control general, vacunas, malestar estomacal..." required></textarea>
+            </div>
+
+            <div class="d-flex gap-3 mt-5 pt-3 border-top">
+                <a asp-controller="Dueno" asp-action="ReservarCita" class="btn btn-outline-secondary fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-x-circle me-2"></i> Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-success fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center shadow" style="font-size: 16px;">
+                    <i class="bi bi-check2-square me-2"></i> Registrar Cita
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

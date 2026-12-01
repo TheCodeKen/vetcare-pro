@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Chatbot Veterinario";
+}
+
+<div class="chat-container">
+    <div id="cajaMensajes" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px;">
+        <p><strong>Bot:</strong> ¡Hola! Soy tu asistente veterinario 🐾. ¿En qué te ayudo hoy?</p>
+    </div>
+
+    <div style="margin-top: 10px;">
+        <input type="text" id="txtMensaje" placeholder="Escribe tu consulta aquí..." style="width: 70%; padding: 5px;" />
+        <button id="btnEnviarChat" onclick="enviarAlBot()" style="padding: 5px 15px;">Enviar</button>
+    </div>
+</div>
+
+@Html.AntiForgeryToken()
+<script>
+    function agregarMensaje(etiqueta, texto) {
+        const caja = document.getElementById("cajaMensajes");
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = etiqueta + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(texto || ""));
+        p.style.whiteSpace = "pre-line";
+        caja.appendChild(p);
+    }
+
+    function enviarAlBot(accion, etiqueta) {
+        const input = document.getElementById("txtMensaje");
+        const botonEnviar = document.getElementById("btnEnviarChat");
+        const mensaje = accion || input.value.trim();
+        const caja = document.getElementById("cajaMensajes");
+
+        if (!mensaje || botonEnviar.disabled) return;
+
+        agregarMensaje("Tú", etiqueta || mensaje);
+        input.value = "";
+        input.disabled = botonEnviar.disabled = true;
+
+        let formData = new FormData();
+        formData.append("mensaje", mensaje);
+        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+        if (token) formData.append("__RequestVerificationToken", token);
+
+        fetch('/Chat/EnviarMensaje', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json()) 
+        .then(data => {
+            agregarMensaje("Bot", data.mensaje || "No recibí una respuesta válida.");
+            if (data.tipoRespuesta === "PREGUNTA_EMERGENCIA") {
+                const opciones = document.createElement("p");
+                for (const [accion, etiqueta] of [
+                    ["SÍ_NECESITO_CITA_EMERGENCIA", "Sí, buscar cita"],
+                    ["NO_GRACIAS", "No, gracias"]
+                ]) {
+                    const boton = document.createElement("button");
+                    boton.type = "button";
+                    boton.textContent = etiqueta;
+                    boton.addEventListener("click", () => {
+                        if (botonEnviar.disabled) return;
+                        opciones.remove();
+                        enviarAlBot(accion, etiqueta);
+                    });
+                    opciones.appendChild(boton);
+                }
+                caja.appendChild(opciones);
+            } else if (data.tipoRespuesta === "RESERVA_EMERGENCIA") {
+                const enlace = document.createElement("a");
+                enlace.href = '@Url.Action("ReservarCita", "Dueno")';
+                enlace.textContent = "Ir a reservar ahora";
+                caja.appendChild(enlace);
+            }
+            caja.scrollTop = caja.scrollHeight;
+        })
+        .catch(error => {
+            console.error("Error en la petición:", error);
+            agregarMensaje("Bot", "Ocurrió un error de conexión.");
+        })
+        .finally(() => {
+            input.disabled = botonEnviar.disabled = false;
+            input.focus();
+        });
+    }
+    document.getElementById("txtMensaje").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            enviarAlBot();
+        }
+    });
+</script>

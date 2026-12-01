@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Reportes";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/veterinario.css" asp-append-version="true" />
+}
+
+<div class="vet-panel container mt-4 mb-5">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold text-primary mb-0">
+                <i class="bi bi-graph-up-arrow me-2 text-danger"></i>Centro de Reportes
+            </h2>
+            <p class="text-muted fs-6 mt-1 mb-0">
+                Seleccione un módulo para visualizar las estadísticas y analíticas de la clínica.
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Veterinario" asp-action="Index" class="btn btn-light border shadow-sm rounded-pill px-4 fw-bold text-secondary">
+                <i class="bi bi-arrow-left me-2"></i> Volver al Panel
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card report-card h-100 p-4 shadow-sm">
+                <div class="report-icon-container bg-primary bg-opacity-10 text-primary">
+                    <i class="bi bi-calendar2-week-fill fs-2"></i>
+                </div>
+                <h5 class="fw-bold text-dark mb-2">Citas de la Semana</h5>
+                <p class="text-muted small flex-grow-1" style="line-height: 1.6;">
+                    Visualiza un resumen gráfico y detallado con el total de citas registradas y atendidas durante la semana en curso.
+                </p>
+                <a asp-action="CitasSemana" class="btn btn-light border text-primary fw-bold rounded-pill w-100 mt-3 btn-reporte">
+                    Visualizar Reporte <i class="bi bi-arrow-right-short fs-5 ms-1" style="vertical-align: middle;"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card report-card h-100 p-4 shadow-sm">
+                <div class="report-icon-container bg-info bg-opacity-10 text-info">
+                    <i class="bi bi-calendar-month-fill fs-2"></i>
+                </div>
+                <h5 class="fw-bold text-dark mb-2">Citas Mensuales</h5>
+                <p class="text-muted small flex-grow-1" style="line-height: 1.6;">
+                    Consulta el volumen de atenciones médicas ingresando un rango de fechas específico para analizar tendencias.
+                </p>
+                <a asp-action="CitasMensual" class="btn btn-light border text-info fw-bold rounded-pill w-100 mt-3 btn-reporte">
+                    Visualizar Reporte <i class="bi bi-arrow-right-short fs-5 ms-1" style="vertical-align: middle;"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card report-card h-100 p-4 shadow-sm border-dashed" style="background: #f8fafc; border-style: dashed; border-color: #cbd5e1;">
+                <div class="report-icon-container bg-secondary bg-opacity-10 text-secondary mb-3">
+                    <i class="bi bi-plus-lg fs-2"></i>
+                </div>
+                <h5 class="fw-bold text-secondary mb-2">Próximos Reportes</h5>
+                <p class="text-muted small flex-grow-1">
+                    Pronto se habilitarán nuevos módulos de analítica financiera y rendimiento de médicos.
+                </p>
+                <button class="btn btn-outline-secondary rounded-pill w-100 mt-3 fw-bold" disabled>
+                    Próximamente
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>

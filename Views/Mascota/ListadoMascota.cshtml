@@ -1,0 +1,182 @@
+﻿@model IEnumerable<VetCarePro.Models.Mascota>
+
+@{
+    ViewData["Title"] = "Mis Mascotas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+    <style>
+        /* Ajustes específicos para las tarjetas de mascotas integradas con tu tema */
+        body {
+            background-color: #f8fafc;
+        }
+
+        .pet-grid-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .pet-grid-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.15), 0 8px 10px -6px rgba(2, 132, 199, 0.1);
+                border-color: #bae6fd;
+            }
+
+            /* Línea superior con tu Azul Azure */
+            .pet-grid-card::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: linear-gradient(90deg, #0284c7, #38bdf8);
+            }
+
+        /* Contenedor del Avatar usando tus colores */
+        .pet-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #f0f9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto 15px auto;
+            border: 3px solid #e0f2fe;
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.1);
+        }
+
+            .pet-avatar i {
+                font-size: 2.2rem;
+                color: #0284c7;
+            }
+
+        .pet-badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        .card-actions-footer {
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 15px;
+            margin-top: auto;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+    </style>
+}
+
+<div class="dashboard-wrapper">
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div id="mensajeTemp" class="alert alert-custom text-center mb-4 py-3 shadow-sm">
+            <i class="bi bi-check-circle-fill me-2 fs-5" style="vertical-align: middle;"></i> @TempData["Mensaje"]
+        </div>
+    }
+
+    <div class="dashboard-header-flex">
+        <h2>Mis <span>Mascotas 🐾</span></h2>
+
+        <div class="d-flex gap-3">
+            <a asp-controller="Dueno" asp-action="Index" class="btn btn-outline-secondary fw-bold rounded-3 px-4">
+                <i class="bi bi-arrow-left me-2"></i> Volver
+            </a>
+            <a asp-controller="Mascota" asp-action="AgregarMascota" class="btn btn-primary-custom fw-bold rounded-3 px-4">
+                <i class="bi bi-plus-lg me-2"></i> Nueva Mascota
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="dashboard-card text-center p-5">
+            <div class="empty-state">
+                <i class="bi bi-box2-heart"></i>
+                <h4>Aún no tienes mascotas registradas</h4>
+                <p>Agrega a tu primer engreído para empezar a gestionar sus citas médicas.</p>
+                <a asp-controller="Mascota" asp-action="AgregarMascota" class="btn btn-primary-custom fw-bold px-5 py-3 rounded-pill mt-3">
+                    Registrar mi primera mascota
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="pet-grid-card">
+
+                        <div class="position-absolute text-id" style="top: 15px; right: 15px; opacity: 0.6;">
+                            #@item.idmascota
+                        </div>
+
+                        <div class="pet-avatar">
+                            <i class="bi bi-heart-pulse-fill"></i>
+                        </div>
+
+                        <div class="text-center px-3 pb-3">
+                            <h4 class="text-name mb-1">@item.nombre</h4>
+                            <p class="text-muted small mb-3" style="font-weight: 500;">@item.raza</p>
+
+                            <div class="d-flex flex-wrap justify-content-center gap-1 mb-2">
+                                <span class="pet-badge">
+                                    <i class="bi bi-tag-fill me-1 opacity-75"></i> @item.especie
+                                </span>
+                                <span class="pet-badge">
+                                    <i class="bi bi-calendar-event me-1 opacity-75"></i> @(DateTime.Now.Year - item.fechanacimiento.Year) Años
+                                </span>
+                                <span class="pet-badge w-100 mt-1">
+                                    <i class="bi bi-speedometer2 me-1 opacity-75"></i> Peso: @item.peso kg
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-actions-footer d-flex justify-content-center gap-3">
+                            <a href="@Url.Action("EditarMascota", new { id = item.idmascota })" class="btn-action btn-edit shadow-sm" title="Editar Perfil" style="width: 45px; height: 45px;">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a href="@Url.Action("EliminarMascota", new { id = item.idmascota })" class="btn-action btn-delete shadow-sm" title="Eliminar" style="width: 45px; height: 45px;">
+                                <i class="bi bi-trash3-fill"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<script>
+    setTimeout(() => {
+        const msg = document.getElementById('mensajeTemp');
+        if (msg) {
+            msg.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            msg.style.opacity = '0';
+            msg.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 500);
+        }
+    }, 3000);
+</script>

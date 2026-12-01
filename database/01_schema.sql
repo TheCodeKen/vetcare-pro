@@ -1,0 +1,420 @@
+﻿USE [master];
+GO
+IF DB_ID(N'Veterinario_Demo') IS NULL EXEC(N'CREATE DATABASE [Veterinario_Demo]');
+GO
+USE [Veterinario_Demo];
+GO
+IF DB_NAME() <> N'Veterinario_Demo' THROW 51000, 'Base incorrecta', 1;
+GO
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET NUMERIC_ROUNDABORT OFF;
+GO
+/****** Object:  Table [dbo].[AgendaVeterinario] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[AgendaVeterinario](
+	[IdAgenda] [int] IDENTITY(1,1) NOT NULL,
+	[IdVeterinario] [int] NOT NULL,
+	[DiaSemana] [int] NOT NULL,
+	[HoraInicio] [time](7) NOT NULL,
+	[HoraFin] [time](7) NOT NULL,
+	[CupoMaximo] [int] NOT NULL,
+	[CupoDisponible] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdAgenda] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Cita] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Cita](
+	[IdCita] [int] IDENTITY(1,1) NOT NULL,
+	[IdMascota] [int] NOT NULL,
+	[IdAgenda] [int] NOT NULL,
+	[IdDueno] [int] NOT NULL,
+	[IdEstado] [int] NULL,
+	[FechaCita] [date] NOT NULL,
+	[HoraCita] [time](7) NOT NULL,
+	[Motivo] [nvarchar](200) NULL,
+	[FechaCreacion] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdCita] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CitaServicio] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CitaServicio](
+	[IdCitaServicio] [int] IDENTITY(1,1) NOT NULL,
+	[IdCita] [int] NOT NULL,
+	[IdServicio] [int] NOT NULL,
+	[Cantidad] [int] NOT NULL,
+	[Subtotal] [decimal](10, 2) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdCitaServicio] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Dueno] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Dueno](
+	[IdDueno] [int] IDENTITY(1,1) NOT NULL,
+	[IdUsuario] [int] NOT NULL,
+	[Nombre] [nvarchar](100) NOT NULL,
+	[Apellido] [nvarchar](100) NOT NULL,
+	[Telefono] [nvarchar](20) NULL,
+	[Direccion] [nvarchar](200) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdDueno] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[IdUsuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[EstadoCita] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[EstadoCita](
+	[IdEstado] [int] IDENTITY(1,1) NOT NULL,
+	[Estado] [varchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdEstado] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Estado] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[HistorialMedico] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[HistorialMedico](
+	[IdHistorial] [int] IDENTITY(1,1) NOT NULL,
+	[IdMascota] [int] NOT NULL,
+	[IdVeterinario] [int] NOT NULL,
+	[IdCita] [int] NULL,
+	[FechaAtencion] [datetime] NULL,
+	[Diagnostico] [nvarchar](max) NOT NULL,
+	[Tratamiento] [nvarchar](max) NOT NULL,
+	[Observaciones] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdHistorial] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Mascota] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Mascota](
+	[IdMascota] [int] IDENTITY(1,1) NOT NULL,
+	[IdDueno] [int] NOT NULL,
+	[Nombre] [nvarchar](50) NOT NULL,
+	[Especie] [nvarchar](50) NOT NULL,
+	[Raza] [nvarchar](50) NULL,
+	[FechaNacimiento] [date] NULL,
+	[Peso] [decimal](5, 2) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdMascota] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Pago] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Pago](
+	[IdPago] [int] IDENTITY(1,1) NOT NULL,
+	[IdCita] [int] NOT NULL,
+	[MontoTotal] [decimal](10, 2) NOT NULL,
+	[FechaPago] [datetime] NOT NULL,
+	[MetodoPago] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdPago] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Rol] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Rol](
+	[IdRol] [int] IDENTITY(1,1) NOT NULL,
+	[Nombre] [varchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdRol] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Nombre] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Servicio] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Servicio](
+	[IdServicio] [int] IDENTITY(1,1) NOT NULL,
+	[Nombre] [nvarchar](100) NOT NULL,
+	[Descripcion] [nvarchar](250) NULL,
+	[Precio] [decimal](10, 2) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdServicio] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Usuario] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Usuario](
+	[IdUsuario] [int] IDENTITY(1,1) NOT NULL,
+	[Email] [varchar](100) NOT NULL,
+	[PasswordHash] [varchar](max) NOT NULL,
+	[IdRol] [int] NOT NULL,
+	[FechaRegistro] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdUsuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Email] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Veterinario] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Veterinario](
+	[IdVeterinario] [int] IDENTITY(1,1) NOT NULL,
+	[IdUsuario] [int] NOT NULL,
+	[Nombre] [nvarchar](100) NOT NULL,
+	[Apellido] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[IdVeterinario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[IdUsuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Cita_Agenda_Fecha] ******/
+CREATE NONCLUSTERED INDEX [IX_Cita_Agenda_Fecha] ON [dbo].[Cita]
+(
+	[IdAgenda] ASC,
+	[FechaCita] ASC
+)
+INCLUDE([HoraCita],[IdEstado]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Cita_Dueno] ******/
+CREATE NONCLUSTERED INDEX [IX_Cita_Dueno] ON [dbo].[Cita]
+(
+	[IdDueno] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Cita_Mascota] ******/
+CREATE NONCLUSTERED INDEX [IX_Cita_Mascota] ON [dbo].[Cita]
+(
+	[IdMascota] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [UX_Cita_Agenda_Fecha_Hora] ******/
+CREATE UNIQUE NONCLUSTERED INDEX [UX_Cita_Agenda_Fecha_Hora] ON [dbo].[Cita]
+(
+	[IdAgenda] ASC,
+	[FechaCita] ASC,
+	[HoraCita] ASC
+)
+WHERE ([IdEstado]<>(3))
+WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_CitaServicio_Cita] ******/
+CREATE NONCLUSTERED INDEX [IX_CitaServicio_Cita] ON [dbo].[CitaServicio]
+(
+	[IdCita] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Historial_Cita] ******/
+CREATE NONCLUSTERED INDEX [IX_Historial_Cita] ON [dbo].[HistorialMedico]
+(
+	[IdCita] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Historial_Veterinario] ******/
+CREATE NONCLUSTERED INDEX [IX_Historial_Veterinario] ON [dbo].[HistorialMedico]
+(
+	[IdVeterinario] ASC,
+	[FechaAtencion] DESC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Mascota_Dueno] ******/
+CREATE NONCLUSTERED INDEX [IX_Mascota_Dueno] ON [dbo].[Mascota]
+(
+	[IdDueno] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [UX_Pago_Cita] ******/
+CREATE UNIQUE NONCLUSTERED INDEX [UX_Pago_Cita] ON [dbo].[Pago]
+(
+	[IdCita] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Cita] ADD  DEFAULT ((1)) FOR [IdEstado]
+GO
+ALTER TABLE [dbo].[Cita] ADD  DEFAULT (getdate()) FOR [FechaCreacion]
+GO
+ALTER TABLE [dbo].[CitaServicio] ADD  DEFAULT ((1)) FOR [Cantidad]
+GO
+ALTER TABLE [dbo].[HistorialMedico] ADD  DEFAULT (getdate()) FOR [FechaAtencion]
+GO
+ALTER TABLE [dbo].[Pago] ADD  DEFAULT (getdate()) FOR [FechaPago]
+GO
+ALTER TABLE [dbo].[Usuario] ADD  DEFAULT (getdate()) FOR [FechaRegistro]
+GO
+ALTER TABLE [dbo].[AgendaVeterinario]  WITH CHECK ADD  CONSTRAINT [FK_Agenda_Veterinario] FOREIGN KEY([IdVeterinario])
+REFERENCES [dbo].[Veterinario] ([IdVeterinario])
+GO
+ALTER TABLE [dbo].[AgendaVeterinario] CHECK CONSTRAINT [FK_Agenda_Veterinario]
+GO
+ALTER TABLE [dbo].[Cita]  WITH CHECK ADD  CONSTRAINT [FK_Cita_Agenda] FOREIGN KEY([IdAgenda])
+REFERENCES [dbo].[AgendaVeterinario] ([IdAgenda])
+GO
+ALTER TABLE [dbo].[Cita] CHECK CONSTRAINT [FK_Cita_Agenda]
+GO
+ALTER TABLE [dbo].[Cita]  WITH CHECK ADD  CONSTRAINT [FK_Cita_Dueno] FOREIGN KEY([IdDueno])
+REFERENCES [dbo].[Dueno] ([IdDueno])
+GO
+ALTER TABLE [dbo].[Cita] CHECK CONSTRAINT [FK_Cita_Dueno]
+GO
+ALTER TABLE [dbo].[Cita]  WITH CHECK ADD  CONSTRAINT [FK_Cita_Estado] FOREIGN KEY([IdEstado])
+REFERENCES [dbo].[EstadoCita] ([IdEstado])
+GO
+ALTER TABLE [dbo].[Cita] CHECK CONSTRAINT [FK_Cita_Estado]
+GO
+ALTER TABLE [dbo].[Cita]  WITH CHECK ADD  CONSTRAINT [FK_Cita_Mascota] FOREIGN KEY([IdMascota])
+REFERENCES [dbo].[Mascota] ([IdMascota])
+GO
+ALTER TABLE [dbo].[Cita] CHECK CONSTRAINT [FK_Cita_Mascota]
+GO
+ALTER TABLE [dbo].[CitaServicio]  WITH CHECK ADD  CONSTRAINT [FK_CitaServicio_Cita] FOREIGN KEY([IdCita])
+REFERENCES [dbo].[Cita] ([IdCita])
+GO
+ALTER TABLE [dbo].[CitaServicio] CHECK CONSTRAINT [FK_CitaServicio_Cita]
+GO
+ALTER TABLE [dbo].[CitaServicio]  WITH CHECK ADD  CONSTRAINT [FK_CitaServicio_Servicio] FOREIGN KEY([IdServicio])
+REFERENCES [dbo].[Servicio] ([IdServicio])
+GO
+ALTER TABLE [dbo].[CitaServicio] CHECK CONSTRAINT [FK_CitaServicio_Servicio]
+GO
+ALTER TABLE [dbo].[Dueno]  WITH CHECK ADD  CONSTRAINT [FK_Dueno_Usuario] FOREIGN KEY([IdUsuario])
+REFERENCES [dbo].[Usuario] ([IdUsuario])
+GO
+ALTER TABLE [dbo].[Dueno] CHECK CONSTRAINT [FK_Dueno_Usuario]
+GO
+ALTER TABLE [dbo].[HistorialMedico]  WITH CHECK ADD  CONSTRAINT [FK_Historial_Cita] FOREIGN KEY([IdCita])
+REFERENCES [dbo].[Cita] ([IdCita])
+GO
+ALTER TABLE [dbo].[HistorialMedico] CHECK CONSTRAINT [FK_Historial_Cita]
+GO
+ALTER TABLE [dbo].[HistorialMedico]  WITH CHECK ADD  CONSTRAINT [FK_Historial_Mascota] FOREIGN KEY([IdMascota])
+REFERENCES [dbo].[Mascota] ([IdMascota])
+GO
+ALTER TABLE [dbo].[HistorialMedico] CHECK CONSTRAINT [FK_Historial_Mascota]
+GO
+ALTER TABLE [dbo].[HistorialMedico]  WITH CHECK ADD  CONSTRAINT [FK_Historial_Veterinario] FOREIGN KEY([IdVeterinario])
+REFERENCES [dbo].[Veterinario] ([IdVeterinario])
+GO
+ALTER TABLE [dbo].[HistorialMedico] CHECK CONSTRAINT [FK_Historial_Veterinario]
+GO
+ALTER TABLE [dbo].[Mascota]  WITH CHECK ADD  CONSTRAINT [FK_Mascota_Dueno] FOREIGN KEY([IdDueno])
+REFERENCES [dbo].[Dueno] ([IdDueno])
+GO
+ALTER TABLE [dbo].[Mascota] CHECK CONSTRAINT [FK_Mascota_Dueno]
+GO
+ALTER TABLE [dbo].[Pago]  WITH CHECK ADD  CONSTRAINT [FK_Pago_Cita] FOREIGN KEY([IdCita])
+REFERENCES [dbo].[Cita] ([IdCita])
+GO
+ALTER TABLE [dbo].[Pago] CHECK CONSTRAINT [FK_Pago_Cita]
+GO
+ALTER TABLE [dbo].[Usuario]  WITH CHECK ADD  CONSTRAINT [FK_Usuario_Rol] FOREIGN KEY([IdRol])
+REFERENCES [dbo].[Rol] ([IdRol])
+GO
+ALTER TABLE [dbo].[Usuario] CHECK CONSTRAINT [FK_Usuario_Rol]
+GO
+ALTER TABLE [dbo].[Veterinario]  WITH CHECK ADD  CONSTRAINT [FK_Veterinario_Usuario] FOREIGN KEY([IdUsuario])
+REFERENCES [dbo].[Usuario] ([IdUsuario])
+GO
+ALTER TABLE [dbo].[Veterinario] CHECK CONSTRAINT [FK_Veterinario_Usuario]
+GO
+ALTER TABLE [dbo].[AgendaVeterinario]  WITH CHECK ADD  CONSTRAINT [CK_Agenda_Cupo] CHECK  (([CupoMaximo]>(0) AND ([CupoDisponible]>=(0) AND [CupoDisponible]<=[CupoMaximo])))
+GO
+ALTER TABLE [dbo].[AgendaVeterinario] CHECK CONSTRAINT [CK_Agenda_Cupo]
+GO
+ALTER TABLE [dbo].[AgendaVeterinario]  WITH CHECK ADD  CONSTRAINT [CK_Agenda_Dia] CHECK  (([DiaSemana]>=(0) AND [DiaSemana]<=(6)))
+GO
+ALTER TABLE [dbo].[AgendaVeterinario] CHECK CONSTRAINT [CK_Agenda_Dia]
+GO
+ALTER TABLE [dbo].[AgendaVeterinario]  WITH CHECK ADD  CONSTRAINT [CK_Agenda_Horas] CHECK  (([HoraInicio]<[HoraFin]))
+GO
+ALTER TABLE [dbo].[AgendaVeterinario] CHECK CONSTRAINT [CK_Agenda_Horas]
+GO
+ALTER TABLE [dbo].[CitaServicio]  WITH CHECK ADD  CONSTRAINT [CK_CitaServicio_Valores] CHECK  (([Cantidad]>(0) AND [Subtotal]>=(0)))
+GO
+ALTER TABLE [dbo].[CitaServicio] CHECK CONSTRAINT [CK_CitaServicio_Valores]
+GO
+ALTER TABLE [dbo].[Mascota]  WITH CHECK ADD  CONSTRAINT [CK_Mascota_Peso] CHECK  (([Peso] IS NULL OR [Peso]>(0)))
+GO
+ALTER TABLE [dbo].[Mascota] CHECK CONSTRAINT [CK_Mascota_Peso]
+GO
+ALTER TABLE [dbo].[Pago]  WITH CHECK ADD  CONSTRAINT [CK_Pago_Monto] CHECK  (([MontoTotal]>=(0)))
+GO
+ALTER TABLE [dbo].[Pago] CHECK CONSTRAINT [CK_Pago_Monto]
+GO
+ALTER TABLE [dbo].[Servicio]  WITH CHECK ADD  CONSTRAINT [CK_Servicio_Precio] CHECK  (([Precio]>=(0)))
+GO
+ALTER TABLE [dbo].[Servicio] CHECK CONSTRAINT [CK_Servicio_Precio]
+GO

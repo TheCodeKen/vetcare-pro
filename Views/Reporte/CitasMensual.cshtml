@@ -1,0 +1,164 @@
+﻿@using VetCarePro.ViewsModel
+@model List<ReporteCitaSemanalVM>
+
+@{
+    ViewData["Title"] = "Reporte Mensual de Citas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/veterinario.css" asp-append-version="true" />
+}
+
+<div class="vet-panel container mt-4 mb-5">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold text-primary mb-0">
+                <i class="bi bi-calendar-range-fill me-2 text-info"></i>Reporte Mensual
+            </h2>
+            <p class="text-muted fs-6 mt-1 mb-0">
+                Análisis detallado de citas registradas por rango de fechas.
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Reporte" asp-action="Index" class="btn btn-light border shadow-sm rounded-pill px-4 fw-bold text-secondary">
+                <i class="bi bi-arrow-left me-2"></i> Volver a Reportes
+            </a>
+        </div>
+    </div>
+
+    <div class="filter-card shadow-sm p-4 mb-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label-custom"><i class="bi bi-calendar-event me-1"></i> Fecha de Inicio</label>
+                <div class="input-group premium-input-group">
+                    <span class="input-group-text border-0"><i class="bi bi-calendar-check text-primary"></i></span>
+                    <input type="date" name="fechaInicio" value="@ViewBag.FechaInicio" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label-custom"><i class="bi bi-calendar-event me-1"></i> Fecha de Fin</label>
+                <div class="input-group premium-input-group">
+                    <span class="input-group-text border-0"><i class="bi bi-calendar-x text-primary"></i></span>
+                    <input type="date" name="fechaFin" value="@ViewBag.FechaFin" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100 rounded-3 fw-bold shadow-sm p-2" style="font-size: 1.05rem;">
+                    <i class="bi bi-search me-1"></i> Consultar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-wrapper shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Programación</th>
+                        <th>Paciente / Dueño</th>
+                        <th class="pe-4">Motivo Principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <i class="bi bi-clipboard-x d-block"></i>
+                                    <h5 class="fw-bold text-dark mt-3">Sin registros</h5>
+                                    <p class="mb-0">No se encontraron citas en el rango de fechas seleccionado.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-primary ps-4">#@c.IdCita</td>
+                                <td>
+                                    <div class="fw-bold text-dark">@c.FechaCita.ToString("dd/MM/yyyy")</div>
+                                    <div class="text-muted small"><i class="bi bi-clock me-1 text-info"></i>@c.HoraCita.ToString(@"hh\:mm")</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center py-1">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2 me-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px;">
+                                            <i class="bi bi-heart-pulse-fill fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <strong class="text-dark d-block fs-6 mb-1">@c.Mascota</strong>
+                                            <span class="badge bg-light border text-muted fw-normal">
+                                                <i class="bi bi-person-fill me-1 text-secondary"></i> @c.Dueno
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="pe-4">
+                                    <div class="text-secondary small fst-italic" style="max-width: 350px;">
+                                        "@(string.IsNullOrEmpty(c.Motivo) ? "Sin motivo registrado" : c.Motivo)"
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="bg-light p-3 border-top text-end text-muted small pe-4">
+                Total de registros: <strong class="text-dark">@ViewBag.TotalRegistros</strong>
+            </div>
+        }
+    </div>
+
+    @if (ViewBag.TotalRegistros > ViewBag.PageSize)
+    {
+        int totalPaginas = (int)Math.Ceiling((double)ViewBag.TotalRegistros / ViewBag.PageSize);
+
+        <nav class="mt-4 d-flex justify-content-center">
+            <ul class="pagination shadow-sm rounded-pill overflow-hidden">
+
+                <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                    <a class="page-link border-0 text-secondary fw-bold px-4 py-2"
+                       asp-route-page="@(ViewBag.CurrentPage - 1)"
+                       asp-route-fechaInicio="@ViewBag.FechaInicio"
+                       asp-route-fechaFin="@ViewBag.FechaFin">
+                        <i class="bi bi-chevron-left me-1"></i> Prev
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= totalPaginas; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link border-0 fw-bold px-3 py-2 @(i == ViewBag.CurrentPage ? "bg-primary text-white" : "text-primary")"
+                           asp-route-page="@i"
+                           asp-route-fechaInicio="@ViewBag.FechaInicio"
+                           asp-route-fechaFin="@ViewBag.FechaFin">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(ViewBag.CurrentPage == totalPaginas ? "disabled" : "")">
+                    <a class="page-link border-0 text-secondary fw-bold px-4 py-2"
+                       asp-route-page="@(ViewBag.CurrentPage + 1)"
+                       asp-route-fechaInicio="@ViewBag.FechaInicio"
+                       asp-route-fechaFin="@ViewBag.FechaFin">
+                        Sig <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
+
+</div>

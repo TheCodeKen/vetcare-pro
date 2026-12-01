@@ -1,0 +1,52 @@
+services:
+  web:
+    environment:
+      InteligenciaArtificial__Ollama__Habilitado: "true"
+      InteligenciaArtificial__Ollama__PermitirServicioDocker: "true"
+      InteligenciaArtificial__Ollama__BaseUrl: http://ollama:11434
+      InteligenciaArtificial__Ollama__Modelo: qwen3:4b-instruct-2507-q4_K_M
+      InteligenciaArtificial__Ollama__Contexto: "${OLLAMA_CONTEXTO:-4096}"
+    networks: [ia]
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+
+  ollama:
+    image: ollama/ollama:0.40.16
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_CONTEXT_LENGTH: "${OLLAMA_CONTEXTO:-4096}"
+    networks: [ia]
+    volumes:
+      - ollama_datos:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: "on-failure:3"
+    mem_limit: 5g
+
+  ollama-init:
+    image: ollama/ollama:0.40.16
+    entrypoint: ["/bin/sh", "/init/ollama-init.sh"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_PERMITIR_DESCARGA: "${OLLAMA_PERMITIR_DESCARGA:-0}"
+    volumes:
+      - ./docker/ollama-init.sh:/init/ollama-init.sh:ro
+    networks: [ia]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+    mem_limit: 256m
+
+networks:
+  ia:
+
+volumes:
+  ollama_datos:

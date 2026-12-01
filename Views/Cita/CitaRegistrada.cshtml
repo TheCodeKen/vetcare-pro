@@ -1,0 +1,157 @@
+﻿@{
+    ViewData["Title"] = "Resultado de la Reserva";
+    var exito = TempData["Exito"] as bool?;
+    var mensajeError = TempData["Error"] as string;
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    .result-wrapper {
+        max-width: 550px;
+        margin: 60px auto;
+    }
+
+   
+    .icon-circle {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+        margin: 0 auto 20px auto;
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+
+    .icon-success {
+        background-color: #d1fae5; /* Fondo esmeralda claro */
+        color: #10b981; /* Texto esmeralda vibrante */
+    }
+
+    .icon-error {
+        background-color: #fee2e2; /* Fondo rojo claro */
+        color: #ef4444; /* Texto rojo vibrante */
+    }
+
+    /* Títulos */
+    .result-title {
+        font-weight: 800;
+        font-size: 28px;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+    }
+
+    /* Diseño del Recibo (Ticket) */
+    .ticket-detail {
+        background: #f8fafc;
+        border: 2px dashed #cbd5e1;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 30px auto;
+        text-align: left;
+    }
+
+    .ticket-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 15px;
+    }
+
+        .ticket-row:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+    .ticket-label {
+        color: #64748b;
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .ticket-value {
+        color: #0f172a;
+        font-weight: 700;
+        font-size: 16px;
+        text-align: right;
+    }
+
+    /* Estilos extra para botones */
+    .btn-success-custom {
+        background-color: #10b981;
+        color: white;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-success-custom:hover {
+            background-color: #059669;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -2px rgba(16, 185, 129, 0.4);
+        }
+</style>
+
+<div class="dashboard-wrapper result-wrapper">
+    <div class="dashboard-card text-center py-5">
+
+        @if (exito == true)
+        {
+            <div class="icon-circle icon-success">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <h2 class="result-title">¡Cita Registrada!</h2>
+            <p class="text-muted">Tu reserva ha sido confirmada con éxito. Te esperamos en la clínica.</p>
+
+            <div class="ticket-detail shadow-sm">
+                <div class="ticket-row">
+                    <span class="ticket-label"><i class="bi bi-calendar-event me-2"></i> Fecha</span>
+                    <span class="ticket-value">@TempData["FechaCita"]</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label"><i class="bi bi-clock me-2"></i> Hora</span>
+                    <span class="ticket-value" style="color: #0284c7;">@TempData["HoraCita"]</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label"><i class="bi bi-card-text me-2"></i> Motivo</span>
+                    <span class="ticket-value">@TempData["Motivo"]</span>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mt-4">
+                <a asp-action="Index" asp-controller="Dueno" class="btn btn-outline-secondary fw-bold rounded-3 py-3 px-4">
+                    <i class="bi bi-house-door me-2"></i> Volver al Inicio
+                </a>
+                <a asp-controller="Dueno" asp-action="ReservarCita" class="btn btn-success-custom fw-bold rounded-3 py-3 px-4 shadow-sm">
+                    <i class="bi bi-calendar-plus me-2"></i> Reservar Otra Cita
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="icon-circle icon-error">
+                <i class="bi bi-x-lg"></i>
+            </div>
+
+            <h2 class="result-title">No se pudo registrar</h2>
+
+            <div class="alert alert-danger mt-4 mb-4 rounded-3 fw-semibold text-start shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @mensajeError
+            </div>
+
+            <a asp-controller="Dueno" asp-action="ReservarCita" class="btn btn-primary-custom fw-bold rounded-3 py-3 px-5 mt-2">
+                <i class="bi bi-arrow-repeat me-2"></i> Volver a intentar
+            </a>
+        }
+
+    </div>
+</div>

@@ -1,0 +1,166 @@
+﻿@using VetCarePro.ViewsModel
+@model List<AgendaDisponibilidadViewModel>
+
+@{
+    ViewData["Title"] = "Reservar Cita - Especialistas";
+    var fecha = ViewBag.FechaSeleccionada as string ?? "";
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    /* Ajustamos el ancho para que la lista se vea centrada y elegante */
+    .vet-wrapper {
+        max-width: 750px;
+    }
+
+    /* Etiqueta de paso (Step indicator) idéntica al Paso 1 */
+    .step-indicator {
+        font-size: 12px;
+        font-weight: 700;
+        color: #0284c7;
+        background: #f0f9ff;
+        padding: 6px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid #bae6fd;
+    }
+
+    /* Tarjetas de Especialistas */
+    .vet-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .vet-card:hover {
+            border-color: #bae6fd;
+            box-shadow: 0 10px 20px -5px rgba(2, 132, 199, 0.1);
+            transform: translateY(-2px);
+        }
+
+    /* Avatar del Doctor */
+    .vet-avatar {
+        width: 55px;
+        height: 55px;
+        background: #f0f9ff;
+        color: #0284c7;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-right: 20px;
+        flex-shrink: 0;
+    }
+
+    .vet-info {
+        flex-grow: 1;
+    }
+
+    .vet-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 5px;
+    }
+
+    .vet-details {
+        font-size: 14px;
+        color: #64748b;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap; /* Por si se ve en celulares pequeños */
+    }
+
+    /* Etiqueta para los cupos */
+    .badge-cupos {
+        background-color: #f8fafc;
+        color: #475569;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 12px;
+        border: 1px solid #e2e8f0;
+    }
+</style>
+
+<div class="dashboard-wrapper vet-wrapper">
+    <div class="dashboard-card">
+
+        <div class="text-center mb-4 pb-3 border-bottom">
+            <span class="step-indicator">Paso 2</span>
+
+            <div class="d-flex align-items-center justify-content-center bg-info bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; font-size: 30px;">
+                <i class="bi bi-people-fill" style="color: #0284c7;"></i>
+            </div>
+
+            <h2 style="color: #0f172a; font-weight: 800; font-size: 28px; letter-spacing: -0.5px;">Especialistas <span>Disponibles</span></h2>
+            <p class="text-muted mt-2 px-3">Médicos veterinarios con turnos para el <strong class="text-dark">@fecha</strong>.</p>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-calendar-x"></i>
+                <h4>Sin disponibilidad para esta fecha</h4>
+                <p>Lo sentimos, no hay veterinarios disponibles o ya no quedan cupos para el @fecha.</p>
+                <a asp-controller="Dueno" asp-action="ReservarCita" class="btn btn-primary-custom fw-bold px-5 py-3 rounded-pill mt-2">
+                    <i class="bi bi-calendar-date me-2"></i> Elegir otra fecha
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="vet-list mb-4">
+                @foreach (var a in Model)
+                {
+                    <div class="vet-card">
+                        <div class="d-flex align-items-center">
+                            <div class="vet-avatar">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+                            <div class="vet-info">
+                                <div class="vet-name">Dr(a). @a.NombreVeterinario</div>
+                                <div class="vet-details">
+                                    <span title="Horario de atención">
+                                        <i class="bi bi-clock me-1" style="color: #5bc0de;"></i> @a.HoraInicio.ToString(@"hh\:mm") - @a.HoraFin.ToString(@"hh\:mm")
+                                    </span>
+                                    <span class="badge-cupos" title="Cupos restantes">
+                                        <i class="bi bi-ticket-detailed me-1"></i> @a.CupoDisponible cupos libres
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ms-3">
+                            <a asp-action="SeleccionarHora"
+                               asp-route-idAgenda="@a.IdAgenda"
+                               asp-route-fecha="@fecha"
+                               class="btn btn-primary-custom fw-bold rounded-3 px-4 py-2 text-nowrap">
+                                Seleccionar
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="text-center pt-3 border-top">
+                <a asp-controller="Dueno" asp-action="ReservarCita" class="btn btn-outline-secondary fw-bold rounded-3 py-2 px-5">
+                    <i class="bi bi-arrow-left me-2"></i> Cambiar fecha
+                </a>
+            </div>
+        }
+
+    </div>
+</div>

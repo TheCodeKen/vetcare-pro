@@ -1,0 +1,425 @@
+﻿/* =========================================================
+   PANEL EXCLUSIVO DEL VETERINARIO - TEMA AZUL CELESTE
+   ========================================================= */
+
+/* Variables de color globales para unificar el diseño */
+:root {
+    --celeste-principal: #1699d9;
+    --celeste-oscuro: #127bae;
+    --celeste-glow: rgba(22, 153, 217, 0.15);
+    --celeste-fondo: rgba(22, 153, 217, 0.1);
+    --gris-borde: #cbd5e1;
+    --gris-fondo: #f1f5f9;
+}
+
+/* Fuente más redondeada y moderna para el panel */
+.vet-panel {
+    font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+    /* Títulos principales con el color del menú */
+    .vet-panel h2.text-primary,
+    .vet-panel .text-primary {
+        color: var(--celeste-principal) !important;
+    }
+
+    /* --- 1. TARJETAS DE ESTADÍSTICAS (DASHBOARD) --- */
+    .vet-panel .stat-card {
+        border: none !important;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .vet-panel .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            transition: height 0.3s ease;
+        }
+
+    .vet-panel .card-primary::before {
+        background: linear-gradient(90deg, var(--celeste-principal), #4db8ff);
+    }
+
+    .vet-panel .card-warning::before {
+        background: linear-gradient(90deg, #ffc107, #ffecd2);
+    }
+
+    .vet-panel .card-success::before {
+        background: linear-gradient(90deg, #198754, #20c997);
+    }
+
+    .vet-panel .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+    }
+
+        .vet-panel .stat-card:hover::before {
+            height: 8px;
+        }
+
+    .vet-panel .icon-shape {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .vet-panel .stat-card:hover .icon-shape {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .vet-panel .bg-primary.bg-opacity-10 {
+        background: var(--celeste-fondo) !important;
+        color: var(--celeste-principal) !important;
+    }
+
+    .vet-panel .bg-warning.bg-opacity-10 {
+        background: rgba(255, 193, 7, 0.15) !important;
+        color: #fd7e14 !important;
+    }
+
+    .vet-panel .bg-success.bg-opacity-10 {
+        background: rgba(25, 135, 84, 0.1) !important;
+        color: #198754 !important;
+    }
+
+    .vet-panel h2.text-dark {
+        color: #1e293b !important;
+        font-size: 2.2rem;
+        letter-spacing: -1px;
+    }
+
+    /* --- 2. ACCIONES RÁPIDAS (DASHBOARD) --- */
+    .vet-panel .action-card {
+        border: 1px solid #f1f5f9;
+        background: #ffffff;
+        border-radius: 16px !important;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+        .vet-panel .action-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(248,250,252,0) 0%, rgba(241,245,249,0.8) 100%);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .vet-panel .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06) !important;
+            border-color: var(--gris-borde);
+        }
+
+            .vet-panel .action-card:hover::after {
+                opacity: 1;
+            }
+
+    .vet-panel .action-icon {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .vet-panel .action-card:hover .action-icon {
+        transform: translateY(-5px) scale(1.15);
+        filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.15));
+    }
+
+    .vet-panel .action-card span {
+        font-size: 0.95rem;
+        color: #64748b !important;
+        transition: color 0.3s;
+    }
+
+    .vet-panel .action-card:hover span {
+        color: #0f172a !important;
+    }
+
+
+    /* --- 3. TABLAS DE DATOS Y FILTROS --- */
+    .vet-panel .filter-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid var(--gris-borde);
+    }
+
+        .vet-panel .filter-card label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+    .vet-panel .form-control, .vet-panel .form-select {
+        border-radius: 10px;
+        border: 1px solid var(--gris-borde);
+        padding: 10px 15px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        box-shadow: none;
+    }
+
+        .vet-panel .form-control:focus, .vet-panel .form-select:focus {
+            border-color: var(--celeste-principal);
+            box-shadow: 0 0 0 3px var(--celeste-glow);
+        }
+
+    .vet-panel .table-wrapper {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid var(--gris-borde);
+        overflow: hidden;
+    }
+
+    .vet-panel .table {
+        margin-bottom: 0;
+    }
+
+        .vet-panel .table thead {
+            background-color: #f8fafc;
+            border-bottom: 2px solid var(--gris-borde);
+        }
+
+        .vet-panel .table th {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px;
+            border: none;
+        }
+
+        .vet-panel .table td {
+            padding: 16px;
+            color: #334155;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .vet-panel .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .vet-panel .table tbody tr:hover {
+                background-color: #f8fafc;
+            }
+
+    .vet-panel .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: #94a3b8;
+    }
+
+        .vet-panel .empty-state i {
+            font-size: 4rem;
+            color: var(--gris-borde);
+            margin-bottom: 15px;
+        }
+
+
+    /* --- 4. BOTONES FANTASMA (GHOST) Y BADGES --- */
+    .vet-panel .action-buttons-container {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .vet-panel .btn-action {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        background: #f8fafc;
+        color: #64748b;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        font-size: 1.1rem;
+    }
+
+        .vet-panel .btn-action.view:hover {
+            background: #f0f9ff;
+            color: var(--celeste-principal);
+            border-color: #bae6fd;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 10px var(--celeste-glow);
+        }
+
+        .vet-panel .btn-action.delete:hover {
+            background: #fef2f2;
+            color: #e11d48;
+            border-color: #fecdd3;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.15);
+        }
+
+    .vet-panel .time-badge {
+        background: #ffffff;
+        color: #334155;
+        border: 1px solid var(--gris-borde);
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+
+    /* --- 5. TARJETAS DE REPORTES --- */
+    .vet-panel .report-card {
+        border: 1px solid #f1f5f9;
+        background: #ffffff;
+        border-radius: 16px;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+        .vet-panel .report-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.06) !important;
+            border-color: var(--gris-borde);
+        }
+
+    .vet-panel .report-icon-container {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        transition: transform 0.3s ease;
+    }
+
+    .vet-panel .report-card:hover .report-icon-container {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    .vet-panel .btn-reporte {
+        transition: all 0.3s ease;
+    }
+
+    .vet-panel .report-card:hover .btn-reporte {
+        background-color: #f8fafc;
+    }
+
+
+    /* --- 6. FORMULARIOS PREMIUM (TARJETAS DE INGRESO) --- */
+    .vet-panel .form-card {
+        border-radius: 20px;
+        background: #ffffff;
+        /* Borde gris definido para que no se pierda en el fondo blanco */
+        border: 1px solid var(--gris-borde);
+        /* El truco estrella: Línea superior con el color celeste de tu menú */
+        border-top: 6px solid var(--celeste-principal);
+        /* Sombra profunda y elegante */
+        box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05), 0 25px 50px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .vet-panel .header-icon-glow {
+        width: 80px;
+        height: 80px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--celeste-fondo);
+        color: var(--celeste-principal);
+        box-shadow: 0 10px 25px var(--celeste-glow);
+        margin-bottom: 20px;
+    }
+
+    .vet-panel .form-label-custom {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #64748b;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    /* Modificamos el botón principal para que use el Celeste */
+    .vet-panel .btn-primary {
+        background-color: var(--celeste-principal) !important;
+        border-color: var(--celeste-principal) !important;
+        transition: all 0.3s ease;
+    }
+
+        .vet-panel .btn-primary:hover {
+            background-color: var(--celeste-oscuro) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px var(--celeste-glow) !important;
+        }
+
+    .vet-panel .form-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gris-borde), transparent);
+        margin: 30px 0;
+    }
+
+
+    /* --- 7. INPUT GROUPS PREMIUM (ICONOS INTEGRADOS) --- */
+    .vet-panel .premium-input-group {
+        border-radius: 12px;
+        background-color: var(--gris-fondo); /* Fondo gris claro */
+        border: 1px solid var(--gris-borde); /* Borde gris definido */
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        overflow: hidden;
+    }
+
+        .vet-panel .premium-input-group:focus-within {
+            background-color: #ffffff;
+            border-color: var(--celeste-principal);
+            box-shadow: 0 0 0 4px var(--celeste-glow);
+            transform: translateY(-1px);
+        }
+
+        .vet-panel .premium-input-group .input-group-text {
+            background: transparent;
+            border: none;
+            color: var(--celeste-principal);
+            padding-left: 18px;
+            padding-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .vet-panel .premium-input-group .form-control,
+        .vet-panel .premium-input-group .form-select {
+            background: transparent;
+            border: none;
+            color: #0f172a;
+            font-weight: 500;
+            padding: 14px 16px 14px 8px;
+            box-shadow: none !important;
+        }
+
+            .vet-panel .premium-input-group .form-control::placeholder {
+                color: #94a3b8;
+                font-weight: 400;
+            }

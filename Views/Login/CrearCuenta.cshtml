@@ -1,0 +1,235 @@
+﻿@model VetCarePro.ViewsModel.DuenoViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Crear Cuenta - VetCare Pro";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+
+        .login-wrapper {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .login-image {
+            flex: 1.2;
+            background-image: url('https://res.cloudinary.com/franksito/image/upload/v1775922146/VETLOGGIN_lwdhda.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: none;
+            box-shadow: inset -10px 0px 20px rgba(0,0,0,0.05);
+        }
+
+        .login-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .brand-header h1 {
+                font-weight: 700;
+                color: #2c3e50;
+                font-size: 26px;
+                margin-bottom: 5px;
+                line-height: 1.2;
+            }
+
+                .brand-header h1 span {
+                    color: #5bc0de;
+                }
+
+            .brand-header p {
+                color: #7f8c8d;
+                font-size: 15px;
+                margin-top: 10px;
+            }
+
+        .form-floating > .form-control {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            height: calc(3.5rem + 2px);
+            padding: 1rem 0.75rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+            .form-floating > .form-control:focus {
+                border-color: #5bc0de;
+                box-shadow: 0 0 0 0.25rem rgba(91, 192, 222, 0.15);
+            }
+
+        .form-floating label {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .row-inputs {
+            display: flex;
+            gap: 15px;
+        }
+
+            .row-inputs > .form-floating {
+                flex: 1;
+            }
+
+        .btn-primary-custom {
+            width: 100%;
+            padding: 14px;
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(91, 192, 222, 0.2);
+        }
+
+            .btn-primary-custom:hover {
+                background-color: #46a1ba;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(91, 192, 222, 0.3);
+            }
+
+        .volver-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .volver-link span {
+                color: #5bc0de;
+                font-weight: 600;
+            }
+
+            .volver-link:hover span {
+                color: #46a1ba;
+                text-decoration: underline;
+            }
+
+        @@media (min-width: 992px) {
+            .login-image {
+                display: block;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .row-inputs {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-image"></div>
+
+        <div class="login-section">
+            <div class="login-container">
+
+                <div class="brand-header">
+                    <h1>VetCare Pro<br><span>Clínica San Valentín</span></h1>
+                    <p>Crea tu cuenta para registrar a tus engreídos</p>
+                </div>
+
+                <form asp-action="CrearCuenta">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row-inputs">
+                        <div class="form-floating mb-3">
+                            <input asp-for="nombre" class="form-control" placeholder="Nombre" />
+                            <label asp-for="nombre">Nombre</label>
+                            <span asp-validation-for="nombre" class="text-danger small"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="apellido" class="form-control" placeholder="Apellido" />
+                            <label asp-for="apellido">Apellido</label>
+                            <span asp-validation-for="apellido" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row-inputs">
+                        <div class="form-floating mb-3">
+                            <input asp-for="email" class="form-control" placeholder="Correo" type="email" />
+                            <label asp-for="email">Correo Electrónico</label>
+                            <span asp-validation-for="email" class="text-danger small"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="telefono" class="form-control" placeholder="Teléfono" />
+                            <label asp-for="telefono">Teléfono</label>
+                            <span asp-validation-for="telefono" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="direccion" class="form-control" placeholder="Dirección" />
+                        <label asp-for="direccion">Dirección completa</label>
+                        <span asp-validation-for="direccion" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input asp-for="password" class="form-control" placeholder="Contraseña" type="password" />
+                        <label asp-for="password">Contraseña</label>
+                        <span asp-validation-for="password" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom">Registrarse</button>
+                </form>
+
+                <a asp-action="Login" class="volver-link">
+                    ¿Ya eres cliente? <span>Inicia sesión aquí</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>
+</html>

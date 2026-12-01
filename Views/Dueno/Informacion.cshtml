@@ -1,0 +1,186 @@
+﻿@model VetCarePro.Models.Dueno
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<style>
+    /* Contenedor principal de la vista */
+    .profile-container {
+        max-width: 600px;
+        margin: 40px auto;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Diseño de la Tarjeta */
+    .profile-card {
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        overflow: hidden;
+        border: 1px solid #e9ecef;
+    }
+
+    /* Encabezado Celeste */
+    .profile-header {
+        background: linear-gradient(135deg, #5bc0de 0%, #3498db 100%);
+        padding: 30px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: #5bc0de;
+        margin: 0 auto 15px auto;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .profile-header h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .profile-header p {
+        font-size: 14px;
+        opacity: 0.9;
+        margin: 5px 0 0 0;
+    }
+
+    /* Cuerpo de la Tarjeta */
+    .profile-body {
+        padding: 30px;
+    }
+
+    /* Filas de información con íconos */
+    .info-row {
+        display: flex;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #f1f3f5;
+    }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+    .info-icon {
+        width: 45px;
+        height: 45px;
+        background: #f0f9fb;
+        color: #5bc0de;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-right: 20px;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        flex-grow: 1;
+    }
+
+    .info-label {
+        font-size: 12px;
+        color: #8c98a4;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+        display: block;
+    }
+
+    .info-value {
+        font-size: 16px;
+        color: #2c3e50;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* Botones de acción */
+    .profile-actions {
+        padding: 20px 30px;
+        background: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-return {
+        flex: 1;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+</style>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <h2>@Html.DisplayFor(model => model.nombre) @Html.DisplayFor(model => model.apellido)</h2>
+            <p>Cliente Registrado</p>
+        </div>
+
+        <div class="profile-body">
+
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="bi bi-person-vcard"></i>
+                </div>
+                <div class="info-content">
+                    <span class="info-label">@Html.DisplayNameFor(model => model.nombre) y Apellido</span>
+                    <p class="info-value">@Html.DisplayFor(model => model.nombre) @Html.DisplayFor(model => model.apellido)</p>
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="bi bi-telephone"></i>
+                </div>
+                <div class="info-content">
+                    <span class="info-label">@Html.DisplayNameFor(model => model.telefono)</span>
+                    <p class="info-value">@Html.DisplayFor(model => model.telefono)</p>
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+                <div class="info-content">
+                    <span class="info-label">@Html.DisplayNameFor(model => model.direccion)</span>
+                    <p class="info-value">@Html.DisplayFor(model => model.direccion)</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+            <a asp-action="Index" class="btn btn-outline-secondary btn-return">
+                <i class="bi bi-arrow-left me-2"></i> Volver al Panel
+            </a>
+
+            <button class="btn btn-info text-white btn-return" style="background-color: #5bc0de; border-color: #5bc0de;" disabled>
+                <i class="bi bi-pencil-square me-2"></i> Editar Perfil
+            </button>
+        </div>
+
+    </div>
+
+</div>

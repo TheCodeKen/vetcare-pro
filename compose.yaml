@@ -1,0 +1,74 @@
+name: veterinaria-demo
+
+services:
+  web:
+    build:
+      context: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: DemoDocker
+      ASPNETCORE_HTTP_PORTS: "8080"
+      AllowedHosts: "localhost;127.0.0.1"
+      TZ: America/Lima
+      ConnectionStrings__cn: "Server=sql,1433;Database=Veterinario_Demo;User ID=veterinaria_app;Password=${DEMO_APP_PASSWORD:?Define DEMO_APP_PASSWORD en .env};Encrypt=True;TrustServerCertificate=True;Connect Timeout=5"
+      InteligenciaArtificial__Ollama__Habilitado: "false"
+    ports:
+      - "127.0.0.1:${VETERINARIA_WEB_PORT:-8085}:8080"
+    volumes:
+      - claves_web:/home/app/.aspnet/DataProtection-Keys
+    networks:
+      - web_local
+      - datos
+    depends_on:
+      sql-init:
+        condition: service_completed_successfully
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "on-failure:3"
+    mem_limit: 768m
+
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      TZ: America/Lima
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en .env}"
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    networks: [datos]
+    volumes:
+      - sql_datos:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -C -b -l 3 -Q 'SET NOCOUNT ON; SELECT 1;' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 35s
+      retries: 12
+    restart: "on-failure:3"
+    mem_limit: 3g
+
+  sql-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    entrypoint: ["/bin/bash", "/init/sql-init.sh"]
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en .env}"
+      DEMO_APP_PASSWORD: "${DEMO_APP_PASSWORD:?Define DEMO_APP_PASSWORD en .env}"
+    volumes:
+      - ./docker/sql-init.sh:/init/sql-init.sh:ro
+      - ./database:/scripts:ro
+    networks: [datos]
+    depends_on:
+      sql:
+        condition: service_healthy
+    restart: "no"
+    mem_limit: 256m
+
+networks:
+  web_local:
+  datos:
+    internal: true
+
+volumes:
+  sql_datos:
+  claves_web:

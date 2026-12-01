@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - VetCare Pro</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/VetCarePro.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom mb-3">
+            <div class="container-fluid px-4">
+
+                @{
+                    string rolUsuario = Context.Session.GetString("IdRol");
+                    string controladorLogo = (rolUsuario == "2") ? "Veterinario" : "Dueno";
+                }
+
+                <a class="navbar-brand d-flex align-items-center fw-bold" asp-area="" asp-controller="@controladorLogo" asp-action="Index">
+                    <img src="https://res.cloudinary.com/franksito/image/upload/v1775927814/Logovet_fufei5.png"
+                         alt="Logo" width="45" height="45"
+                         class="d-inline-block align-text-top me-2 bg-white rounded-circle p-1 shadow-sm"
+                         onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/2809/2809806.png';">
+                    <span class="text-white ms-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">VetCare Pro <small class="d-block fw-normal">Clínica San Valentín</small></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        @if (rolUsuario == "2")
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Veterinario" asp-action="Index">Panel Principal</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Cita" asp-action="MisCitas">Ver mis citas</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Agenda" asp-action="ListarAgendas">Mi agenda</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Historial" asp-action="ListarHistorial">Historial médico</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Veterinario" asp-action="AgregarVeterinario">Agregar veterinario</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Reporte" asp-action="Index">Reportes</a></li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dueno" asp-action="Index">Inicio</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dueno" asp-action="Informacion">Mi Perfil</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Mascota" asp-action="ListadoMascota">Mis Mascotas</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Mascota" asp-action="AgregarMascota">Registrar Mascota</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dueno" asp-action="ReservarCita">Reservar Cita</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Cita" asp-action="MisCitasDueno">Mis Citas</a></li>
+                        }
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        @if (IsSectionDefined("NavbarRight"))
+                        {
+                            @RenderSection("NavbarRight", required: false)
+                        }
+                        else
+                        {
+                            <form asp-controller="Login" asp-action="Salir" method="post">
+                                <button type="submit" class="btn-logout shadow-sm">
+                                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                                </button>
+                            </form>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    @if (Context.Session.GetString("IdRol") != "2")
+    {
+        <div id="btnChatFlotante" class="btn-chat-flotante">
+            <img src="https://res.cloudinary.com/franksito/image/upload/v1775966828/Logovet-removebg-preview_nwpmty.png" alt="Chat Bot" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+
+        <div id="ventanaChat" class="ventana-chat" style="display: none;">
+            @Html.AntiForgeryToken()
+
+            <div id="encabezadoChat" class="encabezado-chat">
+                <span>🩺 Asistente IA</span>
+                <button id="btnCerrarChat" class="btn-cerrar-chat">✖</button>
+            </div>
+
+            <div id="cajaMensajesGlobal" class="caja-mensajes">
+                <p class="msg-bot">
+                    <strong>Bot:</strong> ¡Hola! Soy tu asistente veterinario 🐾. ¿En qué te ayudo hoy?
+                </p>
+            </div>
+
+            <div id="cajaSugerencias" class="caja-sugerencias">
+                <button class="btn-sugerencia" onclick="enviarMensajeRapido('¿Qué mascotas tengo registradas?')">🐾 Mis mascotas</button>
+                <button class="btn-sugerencia" onclick="enviarMensajeRapido('Quiero ver mi historial de citas')">📅 Mis citas</button>
+                <button class="btn-sugerencia" onclick="enviarMensajeRapido('¿Tengo vacunas programadas?')">💉 Vacunas</button>
+                <button class="btn-sugerencia" onclick="enviarMensajeRapido('¿Cuánto cuestan los servicios?')">💰 Precios</button>
+                <button class="btn-sugerencia" onclick="enviarMensajeRapido('Tengo una emergencia')">🚨 Emergencia</button>
+            </div>
+
+            <div class="contenedor-input-chat">
+                <input type="text" id="txtMensajeGlobal" class="input-chat" placeholder="Escribe aquí..." />
+                <button id="btnEnviarGlobal" class="btn-enviar-chat">Enviar</button>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+
+                const btnFlotante = document.getElementById("btnChatFlotante");
+                const ventanaChat = document.getElementById("ventanaChat");
+                const btnCerrar = document.getElementById("btnCerrarChat");
+                const btnEnviar = document.getElementById("btnEnviarGlobal");
+                const txtMensaje = document.getElementById("txtMensajeGlobal");
+                const cajaMensajes = document.getElementById("cajaMensajesGlobal");
+                const encabezado = document.getElementById("encabezadoChat");
+
+                // Protección: Si el usuario no tiene el chat (ej. es veterinario), detenemos el script aquí
+                if (!btnFlotante || !ventanaChat) return;
+
+                // Escapa el texto antes de insertarlo con innerHTML (evita XSS)
+                function escaparHtml(texto) {
+                    const d = document.createElement("div");
+                    d.textContent = String(texto ?? "");
+                    return d.innerHTML;
+                }
+
+                // ---- FUNCIÓN PARA LOS BOTONES RÁPIDOS Y DE EMERGENCIA ----
+                window.enviarMensajeRapido = function(texto, btnElement = null) {
+                    if(btnEnviar.disabled) return;
+
+                    // Si se hizo clic en los botones de emergencia Sí/No
+                    if(btnElement) {
+                        btnElement.parentElement.style.display = 'none'; // Oculta los botones
+
+                        if(texto === 'SÍ_NECESITO_CITA_EMERGENCIA') {
+                            cajaMensajes.innerHTML += `<p class="msg-usuario"><strong>Tú:</strong> Sí, por favor busca una cita urgente.</p>`;
+                        } else if (texto === 'NO_GRACIAS') {
+                            cajaMensajes.innerHTML += `<p class="msg-usuario"><strong>Tú:</strong> No, gracias.</p>`;
+                        }
+                    } else {
+                        // Si es un botón de sugerencia normal
+                        cajaMensajes.innerHTML += `<p class="msg-usuario"><strong>Tú:</strong> ${escaparHtml(texto)}</p>`;
+                    }
+
+                    // Ejecutar la petición al servidor
+                    ejecutarPeticion(texto);
+                };
+
+                // ---- FUNCIÓN PARA EL BOTÓN DE ENVIAR (Y ENTER) ----
+                function enviarMensajeManual() {
+                    const mensaje = txtMensaje.value.trim();
+                    if (mensaje === "") return;
+
+                    cajaMensajes.innerHTML += `<p class="msg-usuario"><strong>Tú:</strong> ${escaparHtml(mensaje)}</p>`;
+                    txtMensaje.value = "";
+
+                    ejecutarPeticion(mensaje);
+                }
+
+                // ---- LÓGICA CENTRAL DE COMUNICACIÓN CON EL SERVIDOR ----
+                function ejecutarPeticion(mensajeAEnviar) {
+                    txtMensaje.disabled = true;
+                    btnEnviar.disabled = true;
+                    btnEnviar.innerHTML = '<div class="spinner-chat"></div>';
+
+                    // Efecto de "Escribiendo..."
+                    const idEscribiendo = "typing-" + Date.now();
+                    cajaMensajes.innerHTML += `
+                        <p id="${idEscribiendo}" class="msg-bot">
+                            <strong>Bot:</strong>
+                            <span class="typing-indicator"><span></span><span></span><span></span></span>
+                        </p>`;
+                    cajaMensajes.scrollTop = cajaMensajes.scrollHeight;
+
+                    let formData = new FormData();
+                    formData.append("mensaje", mensajeAEnviar);
+                    const tokenAF = document.querySelector('#ventanaChat input[name="__RequestVerificationToken"]')?.value;
+                    if (tokenAF) formData.append("__RequestVerificationToken", tokenAF);
+
+                    fetch('/Chat/EnviarMensaje', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById(idEscribiendo).remove();
+
+                        // Extraemos la respuesta del objeto JSON enviado desde C#
+                        let textoRespuesta = escaparHtml(data.mensaje || "No recibí una respuesta válida.").replace(/\n/g, '<br>');
+                        let tipoRespuesta = data.tipoRespuesta || "TEXTO";
+
+                        // Imprimimos la respuesta del bot
+                        cajaMensajes.innerHTML += `<p class="msg-bot"><strong>Bot:</strong> ${textoRespuesta}</p>`;
+
+                        // Si la IA detectó una EMERGENCIA, dibujamos los botones
+                        if (tipoRespuesta === "PREGUNTA_EMERGENCIA") {
+                            let botonesHTML = `
+                                <div class="d-flex gap-2 mt-2 mb-3 ms-2" style="flex-wrap: wrap;">
+                                    <button class="btn btn-danger btn-sm shadow-sm fw-bold px-3 rounded-pill" onclick="enviarMensajeRapido('SÍ_NECESITO_CITA_EMERGENCIA', this)">
+                                        <i class="bi bi-calendar2-plus me-1"></i> Sí, buscar cita
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm shadow-sm fw-bold px-3 rounded-pill bg-white" onclick="enviarMensajeRapido('NO_GRACIAS', this)">
+                                        No, gracias
+                                    </button>
+                                </div>
+                            `;
+                            cajaMensajes.innerHTML += botonesHTML;
+                        }
+
+                        // Si el bot buscó y encontró citas de emergencia, mostramos el botón azul
+                        if (tipoRespuesta === "RESERVA_EMERGENCIA") {
+                            let btnReserva = `
+                                <div class="mt-3 mb-3 text-center ms-2 me-2">
+                                    <a href="/Dueno/ReservarCita" class="btn btn-primary fw-bold px-4 py-2 rounded-pill shadow-sm w-100" style="background-color: #0284c7; border:none;">
+                                        <i class="bi bi-calendar-check me-2"></i> IR A RESERVAR AHORA
+                                    </a>
+                                </div>
+                            `;
+                            cajaMensajes.innerHTML += btnReserva;
+                        }
+
+                        cajaMensajes.scrollTop = cajaMensajes.scrollHeight;
+                    })
+                    .catch(error => {
+                        document.getElementById(idEscribiendo)?.remove();
+                        cajaMensajes.innerHTML += `<p class="msg-error text-danger small mt-1 ms-2"><strong>Error de red. Intenta de nuevo.</strong></p>`;
+                    })
+                    .finally(() => {
+                        txtMensaje.disabled = false;
+                        btnEnviar.disabled = false;
+                        btnEnviar.innerHTML = "Enviar";
+                        txtMensaje.focus();
+                        cajaMensajes.scrollTop = cajaMensajes.scrollHeight;
+                    });
+                }
+
+                // ---- EVENTOS DE CLICS Y TECLADO ----
+                btnFlotante.addEventListener("click", () => {
+                    ventanaChat.style.display = ventanaChat.style.display === "none" ? "flex" : "none";
+                    if(ventanaChat.style.display === "flex") txtMensaje.focus();
+                });
+
+                btnCerrar.addEventListener("click", () => {
+                    ventanaChat.style.display = "none";
+                });
+
+                btnEnviar.addEventListener("click", enviarMensajeManual);
+
+                txtMensaje.addEventListener("keypress", function (e) {
+                    if (e.key === "Enter" && !btnEnviar.disabled) {
+                        e.preventDefault();
+                        enviarMensajeManual();
+                    }
+                });
+
+                // ---- LÓGICA PARA ARRASTRAR EL CHAT (DRAG & DROP) ----
+                let isDragging = false;
+                let startX, startY, initialRight, initialBottom;
+
+                encabezado.addEventListener("mousedown", (e) => {
+                    isDragging = true;
+                    encabezado.style.cursor = "grabbing";
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    let rect = ventanaChat.getBoundingClientRect();
+                    initialRight = window.innerWidth - rect.right;
+                    initialBottom = window.innerHeight - rect.bottom;
+                });
+
+                document.addEventListener("mousemove", (e) => {
+                    if (!isDragging) return;
+                    let dx = startX - e.clientX;
+                    let dy = startY - e.clientY;
+                    ventanaChat.style.right = (initialRight + dx) + "px";
+                    ventanaChat.style.bottom = (initialBottom + dy) + "px";
+                });
+
+                document.addEventListener("mouseup", () => {
+                    isDragging = false;
+                    encabezado.style.cursor = "grab";
+                });
+            });
+        </script>
+    }
+
+    <footer class="bg-dark text-light pt-5 pb-4 mt-auto">
+        <div class="container text-center text-md-start">
+            <div class="row text-center text-md-start">
+
+                <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold text-info">Clínica San Valentín</h5>
+                    <p>Brindamos la mejor atención médica para tus engreídos. Contamos con especialistas de primer nivel y tecnología avanzada para garantizar su bienestar.</p>
+                </div>
+
+                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold text-info">Enlaces</h5>
+                    <p><a asp-controller="Home" asp-action="Index" class="text-light text-decoration-none hover-info">Inicio</a></p>
+                    <p><a asp-controller="Home" asp-action="Privacy" class="text-light text-decoration-none hover-info">Política de Privacidad</a></p>
+                    <p><a asp-controller="Dueno" asp-action="ReservarCita" class="text-light text-decoration-none hover-info">Reservar Cita</a></p>
+                </div>
+
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold text-info">Contacto</h5>
+                    <p><i class="bi bi-geo-alt-fill me-2"></i> Dirección ficticia — Lima, Perú</p>
+                    <p><i class="bi bi-envelope-fill me-2"></i> contacto@example.com</p>
+                    <p><i class="bi bi-telephone-fill me-2"></i> No disponible — Demo</p>
+                </div>
+
+                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold text-info">Síguenos</h5>
+                    <a href="#" class="btn btn-outline-light btn-floating m-1 rounded-circle" role="button"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="btn btn-outline-light btn-floating m-1 rounded-circle" role="button"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="btn btn-outline-light btn-floating m-1 rounded-circle" role="button"><i class="bi bi-whatsapp"></i></a>
+                </div>
+
+            </div>
+
+            <hr class="mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p class="text-center text-md-start mb-0">
+                        &copy; 2026 - VetCare Pro. Todos los derechos reservados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

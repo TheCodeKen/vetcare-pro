@@ -1,0 +1,133 @@
+﻿@model VetCarePro.Models.Mascota
+
+@{
+    ViewData["Title"] = "Eliminar Mascota";
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    .delete-wrapper {
+        max-width: 550px;
+        margin: 50px auto;
+    }
+
+    /* Ícono de advertencia */
+    .icon-circle-danger {
+        width: 80px;
+        height: 80px;
+        background-color: #fee2e2; /* Fondo rojo clarito */
+        color: #ef4444; /* Rojo vibrante */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        margin: 0 auto 20px auto;
+        box-shadow: 0 4px 10px rgba(239, 68, 68, 0.15);
+    }
+
+    /* Tarjeta de los datos a eliminar */
+    .delete-details-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 5px solid #ef4444; /* Línea roja gruesa a la izquierda */
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px dashed #cbd5e1;
+    }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+    .detail-label {
+        color: #64748b;
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+        color: #0f172a;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    /* Botón de eliminar personalizado */
+    .btn-danger-custom {
+        background-color: #ef4444;
+        color: white;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-danger-custom:hover {
+            background-color: #dc2626;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -2px rgba(239, 68, 68, 0.4);
+        }
+</style>
+
+<div class="dashboard-wrapper delete-wrapper">
+
+    <div class="dashboard-card text-center">
+
+        <div class="icon-circle-danger">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+
+        <h2 style="color: #0f172a; font-weight: 800; font-size: 26px; letter-spacing: -0.5px;">Eliminar Mascota</h2>
+        <p class="text-muted mt-2 px-3">
+            ¿Estás completamente seguro de que deseas eliminar a <strong class="text-danger">@Html.DisplayFor(model => model.nombre)</strong>? Esta acción no se puede deshacer.
+        </p>
+
+        <div class="delete-details-card shadow-sm mt-4">
+
+            <div class="detail-row">
+                <span class="detail-label">ID Mascota</span>
+                <span class="detail-value text-muted">#@Html.DisplayFor(model => model.idmascota)</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Especie y Raza</span>
+                <span class="detail-value">@Html.DisplayFor(model => model.especie) - @Html.DisplayFor(model => model.raza)</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Peso Registrado</span>
+                <span class="detail-value">@Html.DisplayFor(model => model.peso) kg</span>
+            </div>
+
+        </div>
+
+        <form asp-action="EliminarMascotaConfirmado" method="post">
+            <input type="hidden" name="id" value="@Model.idmascota" />
+
+            <div class="d-flex gap-3 mt-4 pt-3 border-top">
+
+                <a asp-action="ListadoMascota" class="btn btn-outline-secondary fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-danger-custom fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-trash3 me-2"></i> Sí, Eliminar
+                </button>
+
+            </div>
+        </form>
+
+    </div>
+
+</div>

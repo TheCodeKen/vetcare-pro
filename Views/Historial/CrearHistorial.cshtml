@@ -1,0 +1,107 @@
+﻿@model VetCarePro.Models.HistorialMedico
+
+@{
+    ViewData["Title"] = "Registrar Historial Médico";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/veterinario.css" asp-append-version="true" />
+}
+
+<div class="vet-panel container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card form-card">
+
+                <div class="card-header bg-white border-bottom-0 pt-5 pb-0 px-4 px-md-5">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="header-icon-glow me-4 mb-0" style="width: 70px; height: 70px;">
+                            <i class="bi bi-file-earmark-medical-fill" style="font-size: 2rem;"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold text-dark mb-1" style="letter-spacing: -0.5px;">Registro Clínico</h3>
+                            <p class="text-muted small mb-0">Completando el expediente para la cita médica <strong class="text-primary">#@Model.IdCita</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-light rounded-3 p-3 mt-4 border border-light shadow-sm d-flex justify-content-between align-items-center">
+                        <div>
+                            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">Paciente en Consulta</small>
+                            <h5 class="fw-bold text-primary mb-0 mt-1">
+                                <i class="bi bi-heart-pulse-fill me-2"></i>@Model.NombreMascota
+                            </h5>
+                        </div>
+                        <span class="badge bg-white text-secondary border px-3 py-2">
+                            <i class="bi bi-calendar2-check me-1"></i> Hoy
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5 pt-4">
+                    <form asp-controller="Historial" asp-action="CrearHistorial" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small"></div>
+
+                        <input type="hidden" asp-for="IdCita" />
+                        <input type="hidden" asp-for="IdMascota" />
+                        <input type="hidden" asp-for="NombreMascota" />
+
+                        <div class="mb-4">
+                            <label asp-for="Diagnostico" class="form-label form-label-custom">
+                                <i class="bi bi-activity text-danger me-1"></i> Diagnóstico Médico
+                            </label>
+                            <div class="input-group premium-input-group p-1" style="height: auto;">
+                                <textarea asp-for="Diagnostico" class="form-control border-0 bg-transparent shadow-none" rows="4"
+                                          placeholder="Detalle los síntomas, hallazgos físicos y el diagnóstico principal del paciente..."></textarea>
+                            </div>
+                            <span asp-validation-for="Diagnostico" class="text-danger small mt-1 d-block fw-semibold"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Tratamiento" class="form-label form-label-custom">
+                                <i class="bi bi-capsule text-success me-1"></i> Plan de Tratamiento
+                            </label>
+                            <div class="input-group premium-input-group p-1" style="height: auto;">
+                                <textarea asp-for="Tratamiento" class="form-control border-0 bg-transparent shadow-none" rows="4"
+                                          placeholder="Especifique los medicamentos, dosis (mg/ml), frecuencia y duración del tratamiento..."></textarea>
+                            </div>
+                            <span asp-validation-for="Tratamiento" class="text-danger small mt-1 d-block fw-semibold"></span>
+                        </div>
+
+                        <div class="mb-2">
+                            <label asp-for="Observaciones" class="form-label form-label-custom">
+                                <i class="bi bi-pin-angle-fill text-warning me-1"></i> Observaciones Adicionales (Opcional)
+                            </label>
+                            <div class="input-group premium-input-group p-1" style="height: auto;">
+                                <textarea asp-for="Observaciones" class="form-control border-0 bg-transparent shadow-none" rows="2"
+                                          placeholder="Notas internas, recomendaciones para el dueño, fechas de próximo control..."></textarea>
+                            </div>
+                            <span asp-validation-for="Observaciones" class="text-danger small mt-1 d-block fw-semibold"></span>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="d-flex flex-column flex-md-row gap-3 justify-content-end">
+                            <a asp-controller="Cita" asp-action="VerDetalle" asp-route-idCita="@Model.IdCita"
+                               class="btn btn-light btn-lg rounded-pill fw-bold text-secondary border shadow-sm px-4" style="font-size: 1rem;">
+                                Cancelar
+                            </a>
+
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm px-5" style="font-size: 1rem; letter-spacing: 0.5px;">
+                                <i class="bi bi-save2-fill me-2 fs-5" style="vertical-align: middle;"></i> Guardar y Cerrar Cita
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

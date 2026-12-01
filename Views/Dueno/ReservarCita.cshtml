@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Reservar Cita - Fecha";
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    /* Estilos específicos para la tarjeta de reserva */
+    .form-wrapper {
+        max-width: 550px; /* Tamaño ideal para centrar la atención */
+        margin: 50px auto;
+    }
+
+    /* Etiqueta de paso (Step indicator) */
+    .step-indicator {
+        font-size: 12px;
+        font-weight: 700;
+        color: #0284c7;
+        background: #f0f9ff;
+        padding: 6px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid #bae6fd;
+    }
+
+    /* Input de fecha súper destacado */
+    .date-input-custom {
+        padding: 15px 20px;
+        border-radius: 12px;
+        border: 2px solid #e2e8f0;
+        font-size: 18px;
+        color: #0f172a;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-align: center;
+        cursor: pointer;
+    }
+
+        .date-input-custom:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+            background-color: #ffffff !important;
+            outline: none;
+        }
+
+        /* Ocultamos un poco el calendario predeterminado feo en algunos navegadores */
+        .date-input-custom::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+        }
+
+        .date-input-custom:hover::-webkit-calendar-picker-indicator {
+            opacity: 1;
+        }
+</style>
+
+<div class="dashboard-wrapper form-wrapper">
+    <div class="dashboard-card">
+
+        <div class="text-center mb-4 pb-3 border-bottom">
+            <span class="step-indicator">Paso 1</span>
+
+            <div class="d-flex align-items-center justify-content-center bg-info bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; font-size: 30px;">
+                <i class="bi bi-calendar2-heart" style="color: #0284c7;"></i>
+            </div>
+
+            <h2 style="color: #0f172a; font-weight: 800; font-size: 28px; letter-spacing: -0.5px;">Reservar <span>Cita</span></h2>
+            <p class="text-muted mt-2 px-3">Selecciona la fecha en la que deseas agendar la consulta para verificar la disponibilidad de nuestros especialistas.</p>
+        </div>
+
+        <form method="get" asp-controller="Cita" asp-action="BuscarDisponibilidad">
+
+            <div class="mb-4 text-center px-md-4">
+                <label for="fecha" class="form-label text-muted fw-bold text-uppercase mb-3" style="letter-spacing: 0.8px; font-size: 13px;">
+                    ¿Qué día nos visitas? <span class="text-danger">*</span>
+                </label>
+
+                <input type="date"
+                       id="fecha"
+                       name="fecha"
+                       class="form-control date-input-custom bg-light w-100"
+                       value="@ViewBag.FechaPorDefecto"
+                       min="@DateTime.Now.ToString("yyyy-MM-dd")"
+                       required />
+            </div>
+
+            <div class="d-flex gap-3 mt-4 pt-2">
+                <a asp-action="Index" class="btn btn-outline-secondary fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-arrow-left me-2"></i> Volver
+                </a>
+
+                <button type="submit" class="btn btn-primary-custom fw-bold rounded-3 py-3 w-50 d-flex align-items-center justify-content-center">
+                    Ver Horarios <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

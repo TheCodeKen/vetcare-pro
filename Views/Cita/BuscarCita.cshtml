@@ -1,0 +1,141 @@
+﻿@model VetCarePro.ViewsModel.CitaListadoViewModel
+
+@{
+    ViewData["Title"] = "Detalle de Cita";
+}
+
+<link rel="stylesheet" href="~/css/dashboard-theme.css" asp-append-version="true" />
+
+<style>
+    .detail-wrapper {
+        max-width: 700px;
+        margin: 40px auto;
+    }
+
+    /* Estilo para los datos de lectura */
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        background: #f8fafc;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 30px;
+    }
+
+    .info-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .info-value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    /* Textarea y Select personalizados */
+    .form-control-custom {
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+
+        .form-control-custom:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+            outline: none;
+        }
+</style>
+
+<div class="dashboard-wrapper detail-wrapper">
+    <div class="dashboard-card">
+
+        <div class="text-center mb-4 pb-3 border-bottom">
+            <div class="d-inline-flex align-items-center justify-content-center bg-info bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; font-size: 30px;">
+                <i class="bi bi-calendar-check" style="color: #0284c7;"></i>
+            </div>
+            <h2 style="color: #0f172a; font-weight: 800; font-size: 28px; letter-spacing: -0.5px;">Gestionar <span>Cita</span></h2>
+            <p class="text-muted">Consulta los detalles y actualiza la información necesaria.</p>
+        </div>
+
+        <h5 class="fw-bold mb-3" style="color: #334155;"><i class="bi bi-card-text me-2"></i>Resumen de la Cita</h5>
+        <div class="info-grid shadow-sm">
+            <div class="info-item">
+                <span class="info-label">ID de Cita</span>
+                <span class="info-value text-primary">#@Model.IdCita</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Estado Actual</span>
+                <span class="info-value">
+                    <span class="badge bg-info text-dark bg-opacity-25 border border-info px-2 py-1 rounded-pill" style="font-size: 12px;">
+                        @Model.EstadoCita
+                    </span>
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Fecha Programada</span>
+                <span class="info-value">@Model.FechaCita</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Hora</span>
+                <span class="info-value"><i class="bi bi-clock me-1"></i> @Model.HoraCita</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">ID Agenda</span>
+                <span class="info-value text-muted">@Model.IdAgenda</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Fecha de Registro</span>
+                <span class="info-value text-muted" style="font-size: 13px;">@Model.FechaCreacion</span>
+            </div>
+        </div>
+
+        <h5 class="fw-bold mb-3" style="color: #334155;"><i class="bi bi-pencil-square me-2"></i>Editar Información</h5>
+        <form asp-action="ActualizarCita" method="post">
+            <input type="hidden" asp-for="IdCita" />
+
+            <div class="mb-4">
+                <label asp-for="IdMascota" class="form-label fw-bold small text-uppercase text-muted">Mascota Asignada</label>
+                <select asp-for="IdMascota" class="form-control-custom w-100"
+                        asp-items="@(new SelectList(ViewBag.Mascotas, "idmascota", "nombre"))">
+                </select>
+                <span asp-validation-for="IdMascota" class="text-danger small fw-bold"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Motivo" class="form-label fw-bold small text-uppercase text-muted">Motivo de la Cita</label>
+                <textarea asp-for="Motivo" class="form-control-custom w-100" rows="4" placeholder="Describe brevemente el motivo de la visita..."></textarea>
+                <span asp-validation-for="Motivo" class="text-danger small fw-bold"></span>
+            </div>
+
+            <div class="d-flex gap-3 mt-4 pt-3 border-top">
+                <a asp-action="MisCitasDueno" class="btn btn-outline-secondary fw-bold rounded-3 py-3 w-50">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-primary-custom fw-bold rounded-3 py-3 w-50">
+                    <i class="bi bi-arrow-repeat me-2"></i> Actualizar Cita
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

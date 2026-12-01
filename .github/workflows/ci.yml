@@ -1,0 +1,40 @@
+name: Integración continua
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restaurar solución
+        run: dotnet restore VetCarePro.sln
+      - name: Compilar en Release
+        run: dotnet build VetCarePro.sln -c Release --no-restore --no-incremental
+      - name: Ejecutar pruebas
+        run: dotnet test VetCarePro.sln -c Release --no-restore --no-build
+      - name: Validar Compose y scripts
+        env:
+          MSSQL_SA_PASSWORD: ValidacionTemporalSA8!
+          DEMO_APP_PASSWORD: ValidacionTemporalApp8!
+        run: |
+          bash -n docker/sql-init.sh
+          sh -n docker/ollama-init.sh
+          docker compose config --quiet
+          docker compose -f compose.yaml -f compose.ollama.yaml config --quiet
+          docker compose -f compose.yaml -f compose.ollama.yaml -f docker-compose.gpu.yml config --quiet
+      - name: Construir imagen web sin publicarla
+        run: docker build --tag veterinaria-demo:ci .
