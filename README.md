@@ -7,6 +7,42 @@ disponibilidad.
 
 Para probar la aplicación, sigue el [inicio rápido con Docker Compose](#inicio-rápido-con-docker-compose). La demo inicializa `Veterinario_Demo` con datos ficticios y funciona sin Visual Studio, SQL Server local ni Ollama.
 
+![.NET 8](https://img.shields.io/badge/.NET-8-512BD4) ![C%23](https://img.shields.io/badge/C%23-ASP.NET_Core_MVC-512BD4) ![SQL Server](https://img.shields.io/badge/SQL_Server-2022-CC2927) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED) ![Ollama](https://img.shields.io/badge/Ollama-Qwen3_4B-222222)
+
+Proyecto académico orientado al portafolio profesional. VetCare Pro es el nombre del software; la clínica San Valentín es el escenario de demostración.
+
+## Vista previa
+
+Las capturas corresponden al entorno local con datos ficticios.
+
+### Inicio de sesión
+
+![Inicio de sesión](docs/screenshots/login.webp)
+
+### Módulo dueño
+
+| Panel principal | Gestión de mascotas |
+| --- | --- |
+| ![Panel dueño](docs/screenshots/dashboard-dueno.webp) | ![Mascotas](docs/screenshots/mascotas.webp) |
+| **Reserva de citas** | **Mis citas** |
+| ![Reservar cita](docs/screenshots/reservar-cita.webp) | ![Mis citas](docs/screenshots/mis-citas.webp) |
+
+**Asistente virtual**
+
+![Asistente virtual](docs/screenshots/asistente-ia.webp)
+
+### Módulo veterinario
+
+**Panel médico**
+
+![Panel veterinario](docs/screenshots/dashboard-veterinario.webp)
+
+| Agenda semanal | Gestión de citas |
+| --- | --- |
+| ![Agenda](docs/screenshots/agenda-veterinario.webp) | ![Citas](docs/screenshots/citas-veterinario.webp) |
+| **Historial clínico** | **Centro de reportes** |
+| ![Historial clínico](docs/screenshots/historial-clinico.webp) | ![Reportes](docs/screenshots/reportes.webp) |
+
 ## Tecnologías
 
 - **Backend:** C# · .NET 8 · ASP.NET Core MVC
@@ -67,7 +103,7 @@ flowchart LR
 - Docker Engine con contenedores Linux y Docker Compose v2. En Windows, Docker Desktop con WSL2.
 - Host **x86-64** para SQL Server 2022. La imagen `Developer` es para desarrollo y demostración. Revisa sus términos antes de aceptar la licencia mediante Compose. Reserva al menos 2 GB para SQL Server; el stack aplica un límite de 3 GiB al contenedor. [Requisitos oficiales de SQL Server](https://learn.microsoft.com/sql/linux/quickstart-install-connect-docker)
 - [Los scripts incluidos](database/README.md) crean `Veterinario_Demo`, sus datos ficticios y sus permisos. Compose espera a que la inicialización termine antes de iniciar la aplicación.
-- La ejecución real del esquema y el inicio de sesión en el contenedor quedan pendientes de la primera prueba del stack. Los dos hashes de las cuentas se verifican localmente en la suite .NET.
+- Se comprobó la inicialización del esquema y el acceso por navegador en la modalidad básica de Docker. Los hashes de ambas cuentas también se verificaron en la suite .NET.
 
 | Entorno | Selección | Servidor y base |
 | --- | --- | --- |
@@ -81,7 +117,7 @@ El contenedor valida su entorno y destino antes de arrancar. Los secretos de Vis
 Desde la raíz del proyecto, crea `.env` a partir de `.env.example` si todavía no existe. En Bash, usa `cp .env.example .env`. En PowerShell:
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Completa `MSSQL_SA_PASSWORD` y `DEMO_APP_PASSWORD` con contraseñas nuevas y diferentes de al menos 16 caracteres. Usa mayúsculas, minúsculas, números y alguno de `_ ! @ % + = . -`. `sa` se reserva para inicialización y salud de SQL Server. La aplicación usa `veterinaria_app`, creado por el script aprobado. `ConnectionStrings__cn` se construye internamente y solo apunta a `sql,1433` y `Veterinario_Demo`. `.env` queda fuera de Git.
@@ -132,7 +168,7 @@ Requiere una GPU NVIDIA visible para Docker. En Windows, usa Docker Desktop con 
 | Dueño | `dueno01@example.com` | `DemoVet2026!` |
 | Veterinario | `veterinario01@example.com` | `DemoVet2026!` |
 
-Se comprobaron los hashes BCrypt de ambas cuentas fuera de SQL Server. El acceso por navegador en Docker queda pendiente. Esta contraseña es exclusiva de la demostración local.
+Se comprobaron los hashes BCrypt de ambas cuentas fuera de SQL Server y el acceso por navegador en Docker. Esta contraseña es exclusiva de la demostración local.
 
 ### Operación y solución de problemas
 
@@ -157,7 +193,7 @@ La modalidad local publica HTTP solo en loopback y conserva autorización y anti
 
 Son estimaciones que incluyen margen para caché de imágenes y datos de demostración. El consumo real depende del tamaño de los datos, del contexto de Ollama y de los demás contenedores. Con Docker limitado a menos de 8 GiB conviene comenzar por la modalidad básica.
 
-Se validaron los archivos de las tres modalidades con `docker compose config --quiet` y se comprobó la disponibilidad local del puerto 8085. La compilación completa en Release obtuvo 0 errores y 64 advertencias de nulabilidad documentadas por [archivo y línea](docs/advertencias-release.md). Pasaron 119 pruebas, incluidas las de aislamiento de configuración, hashes de demostración y acceso a citas e historiales con repositorios simulados. La construcción de la imagen y la ejecución Linux con SQL Server y Ollama quedan pendientes de validación.
+Se validaron los archivos de las tres modalidades con `docker compose config --quiet` y se comprobó la disponibilidad local del puerto 8085. La compilación completa en Release obtuvo 0 errores y 64 advertencias de nulabilidad documentadas por [archivo y línea](docs/advertencias-release.md). Pasaron 119 pruebas, incluidas las de aislamiento de configuración, hashes de demostración y acceso a citas e historiales con repositorios simulados. La construcción de la imagen y la ejecución Linux con SQL Server se comprobaron en la modalidad básica. La ejecución de la modalidad independiente con Ollama queda pendiente de validación.
 
 Una prueba HTTP del proceso Windows obtuvo 200 en salud, formulario de acceso y archivos estáticos, 302 en el chat sin sesión y 400 en un POST de acceso sin token antifalsificación. La sesión de diagnóstico carecía de un certificado de desarrollo válido para confirmar el perfil HTTPS. El perfil y la configuración local de Visual Studio se conservan.
 
@@ -310,4 +346,8 @@ Medición con Qwen3 local ya cargado y contexto de 16.384 tokens. El conjunto ve
 - La evaluación conversacional comprueba rutas y señales de pertinencia, sin validar clínicamente los consejos. Los filtros textuales cubren patrones conocidos y conservan un respaldo fijo si el servicio falla.
 - La búsqueda por texto del DAO actual filtra por nombre de mascota. El filtro por motivo requeriría un cambio independiente en acceso a datos.
 
-<!-- Agrega aquí capturas de pantalla: ![Login](docs/login.png) -->
+## Autor
+
+Frank Keny Aguirre Balcazar · [GitHub — TheCodeKen](https://github.com/TheCodeKen)
+
+Proyecto académico para demostración local y portafolio; no constituye un despliegue clínico de producción.
